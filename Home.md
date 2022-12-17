@@ -1,0 +1,27 @@
+A platform for running lua code in an asynchronous and event-driven manner.
+Much of the code is a fork from https://github.com/pocoproject/poco. Additional features are built on top of the base taken from pocoproject
+This module provides 2 components
+
+1. evlua: A standalone component to execute lua code in event-driven manner
+2. evluaserver: A HTTP(S) based server that listens to HTTP requests and hands them over to a lua script for processing
+
+The components offer different features to an application
+
+1. Platform: A library that provides a set of API to access platform (os, std library) level functions
+	1. Asynchronous FILE IO
+	2. HTML Form handling (Server side / Request only)
+	3. 	Server Side (incoming) request
+	4. 	Server Side (outgoing) response
+	5. Client-side (outgoing) request
+	6. Client-side (incoming) response
+	7. TCP/IP Sockets
+	8. Websockets
+		1. Websocket client
+		2. Webscket server
+	9. Generic utilities
+2. Socket connection pool
+3. TLS/SSL support (evlnetssl)
+4. Crypto library (evlcrypto)
+5. Postgresql interface for connections and statments (evpostgres)
+6. Sqlite interface for connections and statments (evpostgres)
+7. Redis interface for connections and data fetch and store (evredis)
