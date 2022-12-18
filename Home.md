@@ -27,6 +27,3 @@ The components offer different features to an application
 7. Redis interface for connections and data fetch and store (evredis)
 
 
-
----
-[../evlua](https://github.com/Tekenlight/.github/wiki/evlua)
