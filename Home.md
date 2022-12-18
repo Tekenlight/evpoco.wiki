@@ -1,4 +1,4 @@
-A platform for running lua code in an asynchronous and event-driven manner.
+Platform for running lua code in an asynchronous and event-driven manner.
 Much of the code is a fork from https://github.com/pocoproject/poco. Additional features are built on top of the base taken from pocoproject
 This module provides 2 components
 
