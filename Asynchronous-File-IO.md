@@ -38,3 +38,18 @@ Return values:
 	err: In case of any errors, the error string is returned as the second parameter while buf
 		 will be nil
 ```
+***file_handle.read_binary(file_handle, buffer, size);***
+```
+```
+
+***file_handle.write_text(file_handle, text);***
+```
+```
+
+***file_handle.write_binary(file_handle, buffer, size);***
+```
+```
+
+
+
+
