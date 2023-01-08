@@ -10,8 +10,8 @@ The components offer different features to an application
 1. Platform: A library that provides a set of API to access platform (os, std library) level functions
 	1. [Asynchronous FILE IO](https://github.com/Tekenlight/evpoco/wiki/Asynchronous-File-IO)
 	2. [HTML Form handling (Server side / Request only)](https://github.com/Tekenlight/evpoco/wiki/HTML-Form-Handling)
-	3. 	Server Side (incoming) request
-	4. 	Server Side (outgoing) response
+	3. [Server Side (incoming) request](https://github.com/Tekenlight/evpoco/wiki/Server-side-request)
+	4. Server Side (outgoing) response
 	5. Client-side (outgoing) request
 	6. Client-side (incoming) response
 	7. TCP/IP Sockets
