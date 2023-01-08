@@ -1,3 +1,16 @@
 ***platform.file_open(file_name, open_mode);***
 ```
+Opens a file and returns the file handle to be used for read and write operations
+Parameters:
+	file_name : type string, contains the filename with path which will be opened
+	open_mode : mode in which the file will be opened
+		"r" : opens the file in read-only mode
+		"w" : opens the file in write mode and positions the file pointer at the begining of file
+		"a" : opens the file in append mode (reand and write and file pointer at the end)
+		"r+" : Opens the file in read-write mode with pointer at the begining
+		"w+" : Opens the file in read-write mode after truncating the file, if the file does not exist it is created
+		"a+" : Opens the file in read-write mode in append mode, if the file does not exist it is created
+Return values
+	fh : file handle using which read and write operations can be achieved
+	err: In case of any error during the opening process the error is returned in the second return parameter while fh will have null
 ```
