@@ -35,6 +35,6 @@ Parameters:
 Return values:
 	buf: lua string containing the data read, it can be equal to or less than the size specified
 		 by nbytes
-    err: In case of any errors, the error string is returned as the second parameter while buf
+	err: In case of any errors, the error string is returned as the second parameter while buf
 		 will be nil
 ```
