@@ -8,19 +8,19 @@ local request = platform.get_http_request();
 local form = request:parse_req_form();
 ```
 
-*** form.empty(form) ***
+***form.empty(form)***
 ```
 ```
 
-*** form.begin_iteration(form) ***
+***form.begin_iteration(form)***
 ```
 ```
 
-*** form.next_iteration(form) ***
+***form.next_iteration(form)***
 ```
 ```
 
-*** form.get_form_field(form, field_name) ***
+***form.get_form_field(form, field_name)***
 ```
 ```
 
