@@ -18,10 +18,23 @@ Return values
 	err: In case of any error during the opening process the error is returned in the second
          return parameter while fh will have null
 ```
-***filehandle.close(file_handle);***
+***file_handle.close(file_handle);***
 ```
 Closes a file which is opened via platform.file_open. In case of any unwritten data bufferes they
 are synced to the disk before the file is closed.
 Parameters:
 	file_handle: The file handle that is returned when platform.file_open is called.
+```
+***file_handle.read_text(file_handle, nbytes);***
+```
+Reads nbytes of chars from the opened file represented by file_handle
+Parameters:
+	file_handle: The file handle that is returned when platform.file_open is called.
+	nbytes: integer size, which represents the number of bytes to be read
+
+Return values:
+	buf: lua string containing the data read, it can be equal to or less than the size specified
+		 by nbytes
+    err: In case of any errors, the error string is returned as the second parameter while buf
+		 will be nil
 ```
