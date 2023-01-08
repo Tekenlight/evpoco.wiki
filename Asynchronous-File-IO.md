@@ -20,7 +20,8 @@ Return values
 ```
 ***filehandle.close(file_handle);***
 ```
-Closes a file which is opened via platform.file_open. In case of any unwritten data bufferes they are synced to the disk before the file is closed.
+Closes a file which is opened via platform.file_open. In case of any unwritten data bufferes they
+are synced to the disk before the file is closed.
 Parameters:
 	file_handle: The file handle that is returned when platform.file_open is called.
 ```
