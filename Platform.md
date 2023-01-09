@@ -1,6 +1,9 @@
 ***platform.alloc_buffer(size)***
 ```
 Allocates size bytes of memory. Throws exception in case of error
+It is ensured that a maximum of 1GB of data is allowed to be allocated
+per given lua state.
+
 Parameters:
 	size : integer, requested size of memory
 
@@ -68,10 +71,33 @@ Parameters:
 
 ***platform.ev_hibernate(time_in_sec)***
 ```
+Suspends execution of a lua thread for  time_in_sec seconds
+While the lua thread is put in sleep, the underlying OS thread
+will process another task
+
+Parameters:
+	time_in_sec: integer number of seconds the lua thread should sleep
+
 ```
 
 ***platform.file_open()***
 ```
+Opens a file and returns the file handle to be used for read and write operations
+Parameters:
+	file_name : type string, contains the filename with path which will be opened
+	open_mode : mode in which the file will be opened
+		"r" : Opens the file in read-only mode
+		"w" : Opens the file in write mode and positions the file pointer at the begining of file
+		"a" : Opens the file in append mode (reand and write and file pointer at the end)
+		"r+" : Opens the file in read-write mode with pointer at the begining
+		"w+" : Opens the file in read-write mode after truncating the file, if the file does not
+               exist it is created
+		"a+" : Opens the file in read-write mode in append mode, if the file does not exist it
+               is created
+Return values
+	fh : file handle using which read and write operations can be achieved
+	err: In case of any error during the opening process the error is returned in the second
+         return parameter while fh will have null
 ```
 
 ***platform.get_acc_sock_to_be_closed()***
