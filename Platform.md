@@ -22,6 +22,8 @@ Paramters:
 	Variable number of arguments, with atlease 1
 	The first string parameter is the lua script to run
 	Rest of the parametes are arguments to the script
+Return:
+	None
 ```
 
 
@@ -38,6 +40,8 @@ Closes the session objects and the associated TCP connection
 
 Parameters:
 	http_session: Session object acquired by platform.make_http_connection
+Return:
+	None
 ```
 
 ***platform.close_tcp_connection(tcp_conn)***
@@ -46,6 +50,8 @@ Closes the given TCP connection
 
 Parameters:
 	tcp_conn: TCP connection object acquired by platform.make_tcp_connection
+Return:
+	None
 ```
 
 ***platform.debug_ss_ptr(tcp_conn)***
@@ -58,6 +64,8 @@ Information printed are
 
 Parameters:
 	tcp_conn: Socket connection pointer
+Return:
+	None
 ```
 
 ***platform.ev_dbg_pthread_self(debug_str)***
@@ -67,6 +75,8 @@ standard output
 
 Parameters:
 	debug_str: Optional debug string, which will be printed along with the thread id
+Return:
+	None
 ```
 
 ***platform.ev_hibernate(time_in_sec)***
@@ -77,12 +87,15 @@ will process another task
 
 Parameters:
 	time_in_sec: integer number of seconds the lua thread should sleep
+Return:
+	None
 
 ```
 
 ***platform.file_open()***
 ```
 Opens a file and returns the file handle to be used for read and write operations
+
 Parameters:
 	file_name : type string, contains the filename with path which will be opened
 	open_mode : mode in which the file will be opened
@@ -102,18 +115,49 @@ Return values
 
 ***platform.get_acc_sock_to_be_closed()***
 ```
+Gets the state variable _cl_state in Accepted socket of the platform (evluaserver)
+
+Parameters:
+	None
+Return:
+	cl_state: boolean, true - the socket is marked for closure, false - socket is not marked
+			  for closure
+
 ```
 
 ***platform.get_accepted_stream_socket()***
 ```
+Sets the state variable _cl_state in Accepted socket of the platform (evluaserver)
+
+Parameters:
+	cl_state: boolean, true - the socket is marked for closure, false - socket is not marked
+			  for closure
+Return:
+	None
+
 ```
 
 ***platform.get_host_ip_address_and_port()***
 ```
+Gets the IP address and the port number being listened to by the current evluaserver
+as configured in the properties file.
+
+Parameters:
+	None
+Return:
+	ip_address: string
+	port: string
+
 ```
 
 ***platform.get_http_request()***
 ```
+Gets the associated request object with respect to the current request processing lua state
+
+Parameters:
+	None
+Return:
+	request : Request object
 ```
 
 ***platform.get_http_response()***
