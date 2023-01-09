@@ -162,18 +162,40 @@ Return:
 
 ***platform.get_http_response()***
 ```
+Gets the associated response object with respect to the current response processing lua state
+
+Parameters:
+	None
+Return:
+	response : Response object
 ```
 
 ***platform.get_lua_state()***
 ```
+Gets the pointer of lua_State * of the current coroutine for debugging purpose
+Parameters:
+	None
+Return:
+	lua_State : Pointer to lua_State of current coroutine
 ```
 
-***platform.get_sock_fd()***
+***platform.get_sock_fd(ss)***
 ```
+Gets the file descriptor of the stream socket pointer
+Parameters:
+	ss: stream socket pointer
+Return:
+	fd : integer file descriptor
 ```
 
 ***platform.get_socket_upgrade_to()***
 ```
+Gets the upgraded state of the accepted socket of the lua coroutine.
+
+Parameters:
+	None
+Return:
+	upg : integer, 0 - Not upgraded (still accepts HTTP 1.1 requests), 1 - Upgraded as WEBSOCKET
 ```
 
 ***platform.get_ws_recvd_msg_handler()***
