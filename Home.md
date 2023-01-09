@@ -7,7 +7,7 @@ This module provides 2 components
 
 The components offer different features to an application
 
-1. Platform: A library that provides a set of API to access platform (os, std library) level functions
+1. [Platform](https://github.com/Tekenlight/evpoco/wiki/Platform): A library that provides a set of API to access platform (os, std library) level functions
 	1. [Asynchronous FILE IO](https://github.com/Tekenlight/evpoco/wiki/Asynchronous-File-IO)
 	2. [HTML Form handling (Server side / Request only)](https://github.com/Tekenlight/evpoco/wiki/HTML-Form-Handling)
 	3. [Server Side (incoming) request](https://github.com/Tekenlight/evpoco/wiki/Request-handling)
