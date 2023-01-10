@@ -300,10 +300,23 @@ Parameters:
 	timeout: Optional integer, number of seconds to wait for arrival of the response
 Return:
 	ret: Integer, number of bytes received
+
+ERROR:
+	Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.resolve_host_address()
+### platform.resolve_host_address(domain_name, service_name)
 ```
+Resolves the domain_name to actual list of IP addresses and corresponding port numbers using the DNS resolution protocol.
+
+Parameters:
+	domain_name: string
+	service_name: string, name of the service like HTTP, HTTTP(s), SMTP, FTP etc...
+Return:
+	address_array: An array of resolved host addresses where each member contains { hostaddress, portnum, addrfamily }
+
+ERROR:
+	Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
 ### platform.send_cms_on_socket()
