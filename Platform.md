@@ -481,22 +481,29 @@ ERROR:
 	Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.track_ss_as_websocket()
+### platform.track_ss_as_websocket(ss, [msg_handler])
 ```
+Upgrades a connected stream socket to WEBSCOKET and adds it to the list of sockets tracked by the server
+for incoming messages
+
+Parameters:
+	ss: Connected stream socket
+	msg_handler: optional string, a lua file that implements a websocket message handler.
+Return:
+	None
 
 ERROR:
 	Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.wait()
+### platform.websocket_active(ss)
 ```
+Checks if the underlying socket fd of the websocket is active or not
 
-ERROR:
-	Any error is thrown using perror, can be caught using pcall / xpcall
-```
-
-### platform.websocket_active()
-```
+Parameters:
+	ss: Handle to websocket (stream socket)
+Return:
+	status: boolean, true if active, false otherwise
 
 ERROR:
 	Any error is thrown using perror, can be caught using pcall / xpcall
