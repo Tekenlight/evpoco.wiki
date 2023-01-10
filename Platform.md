@@ -270,11 +270,11 @@ Parameters:
 Return:
 	properties_funcs: A lua module with the following functions
 	***properties_funcs.get_bool_property(name)***: give the string property name, gets the boolean
-													value
+                                                    value
 	***properties_funcs.get_int_property(name)***: give the string property name, gets the integer
-													value
+                                                    value
 	***properties_funcs.get_string_property(name)***: give the string property name, gets the string
-													value
+                                                    value
 ```
 
 ***platform.receive_http_response()***
