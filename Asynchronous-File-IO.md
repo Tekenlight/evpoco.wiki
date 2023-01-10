@@ -1,5 +1,6 @@
 File module exposes a set of lua interfaces for the functions available in the efio asynchronous file library
-***platform.file_open(file_name, open_mode);***
+
+### platform.file_open(file_name, open_mode);
 ```
 Opens a file and returns the file handle to be used for read and write operations
 Parameters:
@@ -18,14 +19,14 @@ Return values
 	err: In case of any error during the opening process the error is returned in the second
          return parameter while fh will have null
 ```
-***file_handle.close(file_handle);***
+### file_handle.close(file_handle);
 ```
 Closes a file which is opened via platform.file_open. In case of any unwritten data bufferes they
 are synced to the disk before the file is closed.
 Parameters:
 	file_handle: The file handle that is returned when platform.file_open is called.
 ```
-***file_handle.read_text(file_handle, nbytes);***
+### file_handle.read_text(file_handle, nbytes);
 ```
 Reads nbytes of chars from the opened file represented by file_handle
 Parameters:
@@ -38,15 +39,15 @@ Return values:
 	err: In case of any errors, the error string is returned as the second parameter while buf
 		 will be nil
 ```
-***file_handle.read_binary(file_handle, buffer, size);***
+### file_handle.read_binary(file_handle, buffer, size);
 ```
 ```
 
-***file_handle.write_text(file_handle, text);***
+### file_handle.write_text(file_handle, text);
 ```
 ```
 
-***file_handle.write_binary(file_handle, buffer, size);***
+### file_handle.write_binary(file_handle, buffer, size);
 ```
 ```
 
