@@ -200,10 +200,25 @@ Return:
 
 ***platform.get_ws_recvd_msg_handler()***
 ```
+Gets the lua file that has implemented an object with handle_message function associated with the WEBSOCKET
+The handle_message function if implemented will get called upon arrival of a new WEBSOCKET message
+
+Parameters:
+	None, works on the accepted socket associated with the lua coroutine
+Return:
+	lua_file_name: string, lua file, that should be passed to require as an input parameter to get the handle
+					to the implementation class
+
 ```
 
 ***platform.mail_message_funcs()***
 ```
+Returns the SMTP client module, which can be used to construct and send emails.
+
+Paramters:
+	None
+Return:
+	smtp_client : A lua module that contains the functions necessary to construct and send email.
 ```
 
 ***platform.make_http_connection()***
