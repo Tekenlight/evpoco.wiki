@@ -277,12 +277,29 @@ Return:
 	properties_funcs.get_string_property(name): given the string property name, gets the string value
 ```
 
-***platform.receive_http_response()***
+***platform.receive_http_response(http_session, [timeout])***
 ```
+Receives response from a HTTP server after having sent a request on the same connection.
+
+Parameters:
+	http_session: Client session established via platform.make_http_connection
+	timeout: Optional, integer value, which indicates the number of seconds to wait for response to arrive
+
+ERROR:
+	Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-***platform.recv_data_from_socket()***
+***platform.recv_data_from_socket(ss, buf, size, [timeout])***
 ```
+Interface to receive data from an opened socket connection
+
+Parameters:
+	ss: Stream socket, either accepted socket or connected socket (via platform.make_tcp_conccetion)
+	buf: Memory buffer created via alloc_buffer
+	size: Integer number of bytes to be received
+	timeout: Optional integer, number of seconds to wait for arrival of the response
+Return:
+	ret: Integer, number of bytes received
 ```
 
 ***platform.resolve_host_address()***
