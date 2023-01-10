@@ -319,71 +319,186 @@ ERROR:
 	Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.send_cms_on_socket()
+### platform.send_cms_on_socket(ss, cms)
 ```
+Sends data in a chunked memory stream (an efio data structure) buffer completely on an open socket
+
+Parameters:
+	ss: An open stream socket
+	cms: Handle to chunked memory stream (produced for example in mail message serialization)
+
+ERROR:
+	Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.send_data_on_acc_socket()
+### platform.send_data_on_acc_socket(ss, buf, size)
 ```
+Sends data to peer on an accepted socket instance
+
+Parameters:
+	ss: Handle to stream socket
+	buf: Data buffer acquired via platform.alloc_buffer
+	size: Integer, size of data to be sent
+Return:
+	ret: Integer, size of data sent on the socket
+
+ERROR:
+	Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.send_data_on_socket()
+### platform.send_data_on_socket(ss, buf, size)
 ```
+Sends data to peer on a  previously opened socket
+
+Parameters:
+	ss: Handle to stream socket
+	buf: Data buffer acquired via platform.alloc_buffer
+	size: Integer, size of data to be sent
+Return:
+	ret: Integer, size of data sent on the socket
+
+ERROR:
+	Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.send_request_body()
+### platform.send_request_body(http_client, request)
 ```
+Asynchronously sends request body of a HTTP request (created by new_request) over an established http session
+
+Parameters:
+	http_client: handle to http session
+	request: handle to request object
+
+ERROR:
+	Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.send_request_header()
+### platform.send_request_header(http_client, request)
 ```
+Asynchronously sends request header of a HTTP request (created by new_request) over an established http session
+
+Parameters:
+	http_client: handle to http session
+	request: handle to request object
+
+ERROR:
+	Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
 ### platform.set_acc_sock_to_be_closed()
 ```
+Sets the _cl_state variable in the accepted socket associated with the lua thread to be true
+
+Parameters:
+	None
+Return:
+	None
+
+ERROR:
+	Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
 ### platform.set_socket_upgrade_to()
 ```
+Used to set the upgraded status of accepted socket to WEBSOCKET
+
+ERROR:
+	Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
 ### platform.set_ws_recvd_msg_handler()
 ```
+Sets the lua file that has implemented an object with handle_message function as the associated message
+handler with the WEBSOCKET
+The handle_message function if implemented will get called upon arrival of a new WEBSOCKET message
+
+Parameters:
+	msg_handler: message handler lua file name (complete path)
+Return:
+	None
+
+ERROR:
+	Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.shutdown_websocket()
+### platform.shutdown_websocket(ss, type)
 ```
+Closes the given websocket
+
+Parameters:
+	ss: handle to websocket
+	type: Integer value, one of
+          1 - Stop receiving messages on serve side (accepted) websocket
+		  2 - Send shutdown message to peer, Not implemented as of now.
+		  3 - Shut down opened websocket
+Return:
+	None
+
+ERROR:
+	Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.socket_active()
+### platform.socket_active(ss)
 ```
+Establishes if the socket handle is still active
+
+Parameters:
+	ss: Handle to socket connection
+Return:
+	status: true if active, false if not active
+
+ERROR:
+	Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
 ### platform.stop_taking_requests()
 ```
+Upon invoking this function the server starts taking further requests from any client
+
+Parameters:
+	None
+Return:
+	None
+
+ERROR:
+	Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.stop_tracking_conn_sock()
+### platform.stop_tracking_conn_sock(ss)
 ```
-```
+The evluaserver and evlua platforms ensure that any new connections made during the processing
+of a request are kept track of and are closed at the end of request processing.
+If this function is called for a connected stream socket, the stream socket is taken off the
+list of tracked sockets, so that the connection can be used across multiple requests. Typically
+such connections are held in a pool.
 
-### platform.subscribe_to_http_response()
-```
-```
+Paramters:
+	ss: Connected stream socket.
+Return:
+	None
 
-### platform.task_return_value()
-```
+ERROR:
+	Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
 ### platform.track_ss_as_websocket()
 ```
+
+ERROR:
+	Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
 ### platform.wait()
 ```
+
+ERROR:
+	Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
 ### platform.websocket_active()
 ```
+
+ERROR:
+	Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
