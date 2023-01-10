@@ -221,20 +221,44 @@ Return:
 	smtp_client : A lua module that contains the functions necessary to construct and send email.
 ```
 
-***platform.make_http_connection()***
+***platform.make_http_connection(server_address, port_num, [timeout])***
 ```
+Establishes a TCP connection and constructs a HTTP client object around the TCP connection
+and returns the same
+
+Parameters:
+	server_address: string, Either IP address or URL of the server
+	port_num: Interger, port number to which the connection has to be established
+	timeout: Integer, optional parameter, that indicates how long to wait before giving up
+Return:
+	http_session: The client http session object
+	ss : The underlying stream socket
+ERROR:
+	Throws appropriate error using perror, which can be caught using pcall or xpcall mechanism
 ```
 
-***platform.make_tcp_connection()***
+***platform.make_tcp_connection(server_address, port_num, [timeout])***
 ```
-```
+Establishes a TCP connection and constructs and returns a handle to the connection 
 
-***platform.nb_make_http_connection()***
-```
+Parameters:
+	server_address: string, Either IP address or URL of the server
+	port_num: Interger, port number to which the connection has to be established
+	timeout: Integer, optional parameter, that indicates how long to wait before giving up
+Return:
+	ss : The stream socket
+ERROR:
+	Throws appropriate error using perror, which can be caught using pcall or xpcall mechanism
 ```
 
 ***platform.new_request()***
 ```
+Constructs a new HTTP request object and returns a handle to the same
+
+Parameters:
+	None
+Return:
+	http_req: Handle to a HTTP request object
 ```
 
 ***platform.properties_funcs()***
