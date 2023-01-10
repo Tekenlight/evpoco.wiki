@@ -262,7 +262,6 @@ Return:
 ```
 
 ***platform.properties_funcs()***
-```
 Loads a lua module containg a set of properties access functions
 
 Parameters:
@@ -275,7 +274,6 @@ Return:
 													value
 	***properties_funcs.get_string_property(name)***: give the string property name, gets the string
 													value
-```
 
 ***platform.receive_http_response()***
 ```
