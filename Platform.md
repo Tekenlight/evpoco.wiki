@@ -262,18 +262,20 @@ Return:
 ```
 
 ***platform.properties_funcs()***
-	Loads a lua module containg a set of properties access functions
+```
+Loads a lua module containg a set of properties access functions
 
-	Parameters:
-		None
-	Return:
-		properties_funcs: A lua module with the following functions
-		***properties_funcs.get_bool_property(name)***: give the string property name, gets the boolean
-														value
-		***properties_funcs.get_int_property(name)***: give the string property name, gets the integer
-														value
-		***properties_funcs.get_string_property(name)***: give the string property name, gets the string
-														value
+Parameters:
+	None
+Return:
+	properties_funcs: A lua module with the following functions
+	***properties_funcs.get_bool_property(name)***: give the string property name, gets the boolean
+													value
+	***properties_funcs.get_int_property(name)***: give the string property name, gets the integer
+													value
+	***properties_funcs.get_string_property(name)***: give the string property name, gets the string
+													value
+```
 
 ***platform.receive_http_response()***
 ```
