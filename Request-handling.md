@@ -242,14 +242,14 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### [httpform](https://github.com/Tekenlight/evpoco/wiki/HTML-Form-Handling) request.parse_req_form(request);
+### [htmlform](https://github.com/Tekenlight/evpoco/wiki/HTML-Form-Handling) request.parse_req_form(request);
 ```
-Parses the HTTP request body and generates a HTTP form object.
+Parses the HTTP request body and generates a HTML form object.
 
 Paraters:
     request: handle to HTTP request object
 Return:
-    httpform: handle to HTTP form object
+    htmlform: handle to HTTP form object
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
