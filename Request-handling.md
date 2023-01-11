@@ -169,8 +169,8 @@ Return:
 	part_data: A lua table of the format { length = <lenght>,
                                            type = <data type of part data>,
                                            name = <string name>,
-	                                       data = <part data (bytes)>,
-										   params = { (n,v) }
+                                           data = <part data (bytes)>,
+                                           params = { (n,v) }
                                          }
 
 ERROR:
