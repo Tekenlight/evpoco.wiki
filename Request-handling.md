@@ -179,11 +179,12 @@ ERROR:
 
 ### request.get_part_names(request);
 ```
+Gets an array of names of parts in a multipart HTTP request
 
 Paraters:
     request: handle to HTTP request object
 Return:
-    hdr_flds: table, a collection { (n,v) } of all header fields
+    [name] : Array (lua table) of part names
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
@@ -191,11 +192,12 @@ ERROR:
 
 ### request.get_query_parameters(request);
 ```
+Gets set of query parameters of a given HTTP request
 
 Paraters:
     request: handle to HTTP request object
 Return:
-    hdr_flds: table, a collection { (n,v) } of all header fields
+    query_params: table, a collection { (n,v) } of all query params
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
@@ -203,11 +205,12 @@ ERROR:
 
 ### request.get_trf_encoding(request);
 ```
+Retrieves the value of the header field "Transfer-Encoding"
 
 Paraters:
     request: handle to HTTP request object
 Return:
-    hdr_flds: table, a collection { (n,v) } of all header fields
+    encoding: string, "chunked" or "identity"
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
