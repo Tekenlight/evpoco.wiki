@@ -17,12 +17,12 @@ local request = platform.get_http_request();
 Gets if the header field "transfer-encoding" is set to "chunked"
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	flg: boolean, true in case of chunked transfer encoding, false otherwise
+    flg: boolean, true in case of chunked transfer encoding, false otherwise
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.get_content_length(request);
@@ -31,12 +31,12 @@ Fetches the value of header field "Content-Length", in case of fixed length enco
 request body
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	length: Integer, length of the request body
+    length: Integer, length of the request body
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.get_content_type(request);
@@ -44,12 +44,12 @@ ERROR:
 Gets the value of the header field "Content-Type"
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	type: string, value of content type, e.g. application/json, multipart/form-data, application/x-www-form-urlencoded ...
+    type: string, value of content type, e.g. application/json, multipart/form-data, application/x-www-form-urlencoded ...
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.get_cookies(request);
@@ -57,12 +57,12 @@ ERROR:
 Fetches a table of cookies set in the request message header
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	cookies: table, collection { (n,v) } of cookies
+    cookies: table, collection { (n,v) } of cookies
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.get_expect_continue(request);
@@ -70,12 +70,12 @@ ERROR:
 Checks if the header field "Expect" is set to "100-continue"
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	flg: boolean, true if value is "100-continue", else false
+    flg: boolean, true if value is "100-continue", else false
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.get_hdr_field(request, name);
@@ -83,13 +83,13 @@ ERROR:
 Generic function to get the value of a given header field
 
 Paraters:
-	request: handle to HTTP request object
-	name: string, the name of the header field
+    request: handle to HTTP request object
+    name: string, the name of the header field
 Return:
-	value: string, value of the header field if present, else ""
+    value: string, value of the header field if present, else ""
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.get_hdr_fields(request);
@@ -97,12 +97,12 @@ ERROR:
 Generic function to get all header fields of a message
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	hdr_flds: table, a collection { (n,v) } of all header fields
+    hdr_flds: table, a collection { (n,v) } of all header fields
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.get_host(request);
@@ -110,12 +110,12 @@ ERROR:
 Gets the value of the header field "Host"
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	host: string, value of the field "Host"
+    host: string, value of the field "Host"
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.get_keep_alive(request);
@@ -124,12 +124,12 @@ Checks whether the value of the header field "Connection" is set to "keep-alive"
 version is HTTP 1.1 and value of the field "Connection" is not set to "Close"
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	flg: boolean, true if keep-alive is set, false otherwise
+    flg: boolean, true if keep-alive is set, false otherwise
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.get_message_body_str(request);
@@ -137,12 +137,12 @@ ERROR:
 Retrieves the request body as a lua string.
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	body_str: string, request body
+    body_str: string, request body
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.get_method(request);
@@ -150,12 +150,12 @@ ERROR:
 Retrieves the request method
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	method: string
+    method: string
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.get_part(request, part_name);
@@ -163,10 +163,10 @@ ERROR:
 Retrieves information about a named part of a multipart HTTP request
 
 Paraters:
-	request: handle to HTTP request object
-	part_name: string
+    request: handle to HTTP request object
+    part_name: string
 Return:
-	part_data: A lua table of the format { length = <lenght>,
+    part_data: A lua table of the format { length = <lenght>,
                                            type = <data type of part data>,
                                            name = <string name>,
                                            data = <part data (bytes)>,
@@ -174,235 +174,235 @@ Return:
                                          }
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.get_part_names(request);
 ```
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	hdr_flds: table, a collection { (n,v) } of all header fields
+    hdr_flds: table, a collection { (n,v) } of all header fields
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.get_query_parameters(request);
 ```
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	hdr_flds: table, a collection { (n,v) } of all header fields
+    hdr_flds: table, a collection { (n,v) } of all header fields
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.get_trf_encoding(request);
 ```
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	hdr_flds: table, a collection { (n,v) } of all header fields
+    hdr_flds: table, a collection { (n,v) } of all header fields
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.get_uri(request);
 ```
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	hdr_flds: table, a collection { (n,v) } of all header fields
+    hdr_flds: table, a collection { (n,v) } of all header fields
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.get_version(request);
 ```
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	hdr_flds: table, a collection { (n,v) } of all header fields
+    hdr_flds: table, a collection { (n,v) } of all header fields
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.parse_req_form(request);
 ```
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	hdr_flds: table, a collection { (n,v) } of all header fields
+    hdr_flds: table, a collection { (n,v) } of all header fields
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.read(request);
 ```
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	hdr_flds: table, a collection { (n,v) } of all header fields
+    hdr_flds: table, a collection { (n,v) } of all header fields
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.set_chunked_trfencoding(request);
 ```
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	hdr_flds: table, a collection { (n,v) } of all header fields
+    hdr_flds: table, a collection { (n,v) } of all header fields
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.set_content_length(request);
 ```
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	hdr_flds: table, a collection { (n,v) } of all header fields
+    hdr_flds: table, a collection { (n,v) } of all header fields
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.set_content_type(request);
 ```
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	hdr_flds: table, a collection { (n,v) } of all header fields
+    hdr_flds: table, a collection { (n,v) } of all header fields
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.set_expect_continue(request);
 ```
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	hdr_flds: table, a collection { (n,v) } of all header fields
+    hdr_flds: table, a collection { (n,v) } of all header fields
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.set_hdr_field(request);
 ```
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	hdr_flds: table, a collection { (n,v) } of all header fields
+    hdr_flds: table, a collection { (n,v) } of all header fields
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.set_host(request);
 ```
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	hdr_flds: table, a collection { (n,v) } of all header fields
+    hdr_flds: table, a collection { (n,v) } of all header fields
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.set_keep_alive(request);
 ```
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	hdr_flds: table, a collection { (n,v) } of all header fields
+    hdr_flds: table, a collection { (n,v) } of all header fields
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.set_method(request);
 ```
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	hdr_flds: table, a collection { (n,v) } of all header fields
+    hdr_flds: table, a collection { (n,v) } of all header fields
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.set_trf_encoding(request);
 ```
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	hdr_flds: table, a collection { (n,v) } of all header fields
+    hdr_flds: table, a collection { (n,v) } of all header fields
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.set_uri(request);
 ```
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	hdr_flds: table, a collection { (n,v) } of all header fields
+    hdr_flds: table, a collection { (n,v) } of all header fields
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.set_version(request);
 ```
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	hdr_flds: table, a collection { (n,v) } of all header fields
+    hdr_flds: table, a collection { (n,v) } of all header fields
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### request.write(request);
 ```
 
 Paraters:
-	request: handle to HTTP request object
+    request: handle to HTTP request object
 Return:
-	hdr_flds: table, a collection { (n,v) } of all header fields
+    hdr_flds: table, a collection { (n,v) } of all header fields
 
 ERROR:
-	Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 
