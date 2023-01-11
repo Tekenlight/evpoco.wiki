@@ -218,11 +218,12 @@ ERROR:
 
 ### request.get_uri(request);
 ```
+Get the URI mentioned in the request line of the HTTP request
 
 Paraters:
     request: handle to HTTP request object
 Return:
-    hdr_flds: table, a collection { (n,v) } of all header fields
+    uri: string
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
@@ -230,23 +231,25 @@ ERROR:
 
 ### request.get_version(request);
 ```
+Retrieve the HTTP Version mentioned in the start line of the HTTP message
 
 Paraters:
     request: handle to HTTP request object
 Return:
-    hdr_flds: table, a collection { (n,v) } of all header fields
+    version: string
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.parse_req_form(request);
+### [httpform](https://github.com/Tekenlight/evpoco/wiki/HTML-Form-Handling) request.parse_req_form(request);
 ```
+Parses the HTTP request body and generates a HTTP form object.
 
 Paraters:
     request: handle to HTTP request object
 Return:
-    hdr_flds: table, a collection { (n,v) } of all header fields
+    httpform: handle to HTTP form object
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
