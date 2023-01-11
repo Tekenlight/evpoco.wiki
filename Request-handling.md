@@ -257,11 +257,12 @@ ERROR:
 
 ### request.read(request);
 ```
+Reads the next incremental 4096 (max) bytes of the request body
 
 Paraters:
     request: handle to HTTP request object
 Return:
-    hdr_flds: table, a collection { (n,v) } of all header fields
+    body: string 
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
@@ -269,35 +270,40 @@ ERROR:
 
 ### request.set_chunked_trfencoding(request);
 ```
+Sets value of the header field "Transfer-Encoding" to "chunked"
 
 Paraters:
     request: handle to HTTP request object
 Return:
-    hdr_flds: table, a collection { (n,v) } of all header fields
+    none
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.set_content_length(request);
+### request.set_content_length(request, length);
 ```
+Sets value of the header field "Content-Length" to the passed length
 
 Paraters:
     request: handle to HTTP request object
+    length: integer
 Return:
-    hdr_flds: table, a collection { (n,v) } of all header fields
+    none
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.set_content_type(request);
+### request.set_content_type(request, content_type);
 ```
+Sets the value of the header field "Content-Type", to the passed type
 
 Paraters:
     request: handle to HTTP request object
+    content_type: string
 Return:
-    hdr_flds: table, a collection { (n,v) } of all header fields
+    none
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
@@ -305,35 +311,41 @@ ERROR:
 
 ### request.set_expect_continue(request);
 ```
+Sets the value of header field "Expect" to "100-continue"
 
 Paraters:
     request: handle to HTTP request object
 Return:
-    hdr_flds: table, a collection { (n,v) } of all header fields
+    none
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.set_hdr_field(request);
+### request.set_hdr_field(request, hdr_fld_name, value);
 ```
+Generic function to set the value of a given header field
 
 Paraters:
     request: handle to HTTP request object
+    hdr_fld_name: string
+    value: string
 Return:
-    hdr_flds: table, a collection { (n,v) } of all header fields
+    none
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.set_host(request);
+### request.set_host(request, host_name);
 ```
+Sets the value of the header field "Host"
 
 Paraters:
     request: handle to HTTP request object
+    host_name: string
 Return:
-    hdr_flds: table, a collection { (n,v) } of all header fields
+    none
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
@@ -341,71 +353,82 @@ ERROR:
 
 ### request.set_keep_alive(request);
 ```
+Sets the value of the header field "Connection" to "keep-alive"
 
 Paraters:
     request: handle to HTTP request object
 Return:
-    hdr_flds: table, a collection { (n,v) } of all header fields
+    none
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.set_method(request);
+### request.set_method(request, method_name);
 ```
+Sets the method of the HTTP request to passed method_name
 
 Paraters:
     request: handle to HTTP request object
+    method_name: string
 Return:
-    hdr_flds: table, a collection { (n,v) } of all header fields
+    none
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.set_trf_encoding(request);
+### request.set_trf_encoding(request, encoding_type);
 ```
+Sets the value of the header field "Transfer-Encoding" to the passed input
 
 Paraters:
     request: handle to HTTP request object
+    encoding_type: string
 Return:
-    hdr_flds: table, a collection { (n,v) } of all header fields
+    none
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.set_uri(request);
+### request.set_uri(request, uri);
 ```
+Sets the URI of request to the passed input
 
 Paraters:
     request: handle to HTTP request object
+    uri: string
 Return:
-    hdr_flds: table, a collection { (n,v) } of all header fields
+    none
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.set_version(request);
+### request.set_version(request, version);
 ```
+Sets the HTTP version of the message to the value as passed in the version
 
 Paraters:
     request: handle to HTTP request object
+    version: string
 Return:
-    hdr_flds: table, a collection { (n,v) } of all header fields
+    none
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.write(request);
+### request.write(request, text_inp);
 ```
+Writes the passed string data to the request stream
 
 Paraters:
     request: handle to HTTP request object
+    text_inp: string
 Return:
-    hdr_flds: table, a collection { (n,v) } of all header fields
+    none
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
