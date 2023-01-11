@@ -11,9 +11,9 @@ The components offer different features to an application
 	1. [Asynchronous FILE IO](https://github.com/Tekenlight/evpoco/wiki/Asynchronous-File-IO)
 	2. [HTML Form handling (Server side / Request only)](https://github.com/Tekenlight/evpoco/wiki/HTML-Form-Handling)
 	3. [Server Side (incoming) request](https://github.com/Tekenlight/evpoco/wiki/Request-handling)
-	4. Server Side (outgoing) response
+	4. [Server Side (outgoing) response](https://github.com/Tekenlight/evpoco/wiki/Response-handling)
 	5. [Client-side (outgoing) request](https://github.com/Tekenlight/evpoco/wiki/Request-handling)
-	6. Client-side (incoming) response
+	6. [Client-side (incoming) response](https://github.com/Tekenlight/evpoco/wiki/Response-handling)
 	7. TCP/IP Sockets
 	8. Websockets (The functions of this module are covered in the [platform](https://github.com/Tekenlight/evpoco/wiki/Platform) section)
 		1. Websocket client
