@@ -39,14 +39,13 @@ The components offer different features to an application
 		[platform.shutdown_websocket(ss, type)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformshutdown_websocketss-type)  
 		[platform.track_ss_as_websocket(ss, [msg_handler])](https://github.com/Tekenlight/evpoco/wiki/Platform#platformtrack_ss_as_websocketss-msg_handler)    
 		[platform.websocket_active(ss)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformwebsocket_activess)  
-	9. Generic utilities
-2. Socket connection pool
-3. Socket connection pool repository(evpoolrepos)
-4. TLS/SSL support (evlnetssl)
-5. Crypto library (evlcrypto)
-6. Postgresql interface for connections and statments (evpostgres)
-7. Sqlite interface for connections and statments (evsqlite)
-8. Redis interface for connections and data fetch and store (evredis)
-9. SMTP Client
+2. [Socket connection pool](https://github.com/Tekenlight/evpoco/wiki/Client-Socket-Pool)
+3. [Socket connection pool repository(evpoolrepos)](https://github.com/Tekenlight/evpoco/wiki/Client-Socket-Pool-Repository)
+4. [TLS/SSL support (evlnetssl)](https://github.com/Tekenlight/evpoco/wiki/TLS-SSL-support)
+5. [Crypto library (evlcrypto)](https://github.com/Tekenlight/evpoco/wiki/Crypto-functions)
+6. [Postgresql interface for connections and statments (evpostgres)](https://github.com/Tekenlight/evpoco/wiki/Postgresql-client)
+7. [Sqlite interface for connections and statments (evsqlite)](https://github.com/Tekenlight/evpoco/wiki/Sqlite-client)
+8. [Redis interface for connections and data fetch and store (evredis)](https://github.com/Tekenlight/evpoco/wiki/Redis-client)
+9. [SMTP Client](https://github.com/Tekenlight/evpoco/wiki/Platform#platformmail_message_funcs)
 
 
