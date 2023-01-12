@@ -7,38 +7,38 @@ This module provides 2 components
 
 The components offer different features to an application
 
-1. [Platform](https://github.com/Tekenlight/evpoco/wiki/Platform): A library that provides a set of API to access platform (os, std library) level functions
-	1. [Asynchronous FILE IO](https://github.com/Tekenlight/evpoco/wiki/Asynchronous-File-IO)
-	2. [HTML Form handling (Server side / Request only)](https://github.com/Tekenlight/evpoco/wiki/HTML-Form-Handling)
-	3. [Server Side (incoming) request](https://github.com/Tekenlight/evpoco/wiki/Request-handling)
-	4. [Server Side (outgoing) response](https://github.com/Tekenlight/evpoco/wiki/Response-handling)
-	5. [Client-side (outgoing) request](https://github.com/Tekenlight/evpoco/wiki/Request-handling)
-	6. [Client-side (incoming) response](https://github.com/Tekenlight/evpoco/wiki/Response-handling)
-	7. TCP/IP Sockets: Operations on stream sockets are supported as part of the platform module
-		1. [platform.debug_ss_ptr(tcp_conn)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformdebug_ss_ptrtcp_conn)
-		2. [platform.get_sock_fd(ss)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformget_sock_fdss)
-		3. [platform.close_tcp_connection(tcp_conn)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformclose_tcp_connectiontcp_conn)
-		4. [platform.get_accepted_stream_socket()](https://github.com/Tekenlight/evpoco/wiki/Platform#platformget_accepted_stream_socket)
-		5. [platform.make_tcp_connection(server_address, port_num, [timeout])](https://github.com/Tekenlight/evpoco/wiki/Platform#platformmake_tcp_connectionserver_address-port_num-timeout)
-		6. [platform.recv_data_from_socket(ss, buf, size, [timeout])](https://github.com/Tekenlight/evpoco/wiki/Platform#platformrecv_data_from_socketss-buf-size-timeout)
-		7. [platform.send_cms_on_socket(ss, cms)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformsend_cms_on_socketss-cms)
-		8. [platform.send_data_on_acc_socket(ss, buf, size)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformsend_data_on_acc_socketss-buf-size)
-		9. [platform.send_data_on_socket(ss, buf, size)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformsend_data_on_socketss-buf-size)
-		10. [platform.shutdown_websocket(ss, type)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformshutdown_websocketss-type)
-		11. [platform.socket_active(ss)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformsocket_activess)
-		12. [platform.stop_tracking_conn_sock(ss)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformstop_tracking_conn_sockss)
-		13. [platform.track_ss_as_websocket(ss, [msg_handler])](https://github.com/Tekenlight/evpoco/wiki/Platform#platformtrack_ss_as_websocketss-msg_handler)
-
-	8. Websockets (The functions of this module are covered in the [platform](https://github.com/Tekenlight/evpoco/wiki/Platform) section)
-		1. Websocket client
-		2. Webscket server
-	9. Generic utilities
-2. Socket connection pool
-3. TLS/SSL support (evlnetssl)
-4. Crypto library (evlcrypto)
-5. Postgresql interface for connections and statments (evpostgres)
-6. Sqlite interface for connections and statments (evpostgres)
-7. Redis interface for connections and data fetch and store (evredis)
-8. SMTP Client
+1. [Platform](https://github.com/Tekenlight/evpoco/wiki/Platform): A library that provides a set of API to access platform (os, std library) level functions 
+	1. [Asynchronous FILE IO](https://github.com/Tekenlight/evpoco/wiki/Asynchronous-File-IO) 
+	2. [HTML Form handling (Server side / Request only)](https://github.com/Tekenlight/evpoco/wiki/HTML-Form-Handling) 
+	3. [Server Side (incoming) request](https://github.com/Tekenlight/evpoco/wiki/Request-handling) 
+	4. [Server Side (outgoing) response](https://github.com/Tekenlight/evpoco/wiki/Response-handling) 
+	5. [Client-side (outgoing) request](https://github.com/Tekenlight/evpoco/wiki/Request-handling) 
+	6. [Client-side (incoming) response](https://github.com/Tekenlight/evpoco/wiki/Response-handling) 
+	7. TCP/IP Sockets: Operations on stream sockets are supported as part of the platform module 
+		1. [platform.debug_ss_ptr(tcp_conn)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformdebug_ss_ptrtcp_conn) 
+		2. [platform.get_sock_fd(ss)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformget_sock_fdss) 
+		3. [platform.close_tcp_connection(tcp_conn)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformclose_tcp_connectiontcp_conn) 
+		4. [platform.get_accepted_stream_socket()](https://github.com/Tekenlight/evpoco/wiki/Platform#platformget_accepted_stream_socket) 
+		5. [platform.make_tcp_connection(server_address, port_num, [timeout])](https://github.com/Tekenlight/evpoco/wiki/Platform#platformmake_tcp_connectionserver_address-port_num-timeout) 
+		6. [platform.recv_data_from_socket(ss, buf, size, [timeout])](https://github.com/Tekenlight/evpoco/wiki/Platform#platformrecv_data_from_socketss-buf-size-timeout) 
+		7. [platform.send_cms_on_socket(ss, cms)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformsend_cms_on_socketss-cms) 
+		8. [platform.send_data_on_acc_socket(ss, buf, size)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformsend_data_on_acc_socketss-buf-size) 
+		9. [platform.send_data_on_socket(ss, buf, size)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformsend_data_on_socketss-buf-size) 
+		10. [platform.shutdown_websocket(ss, type)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformshutdown_websocketss-type) 
+		11. [platform.socket_active(ss)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformsocket_activess) 
+		12. [platform.stop_tracking_conn_sock(ss)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformstop_tracking_conn_sockss) 
+		13. [platform.track_ss_as_websocket(ss, [msg_handler])](https://github.com/Tekenlight/evpoco/wiki/Platform#platformtrack_ss_as_websocketss-msg_handler) 
+ 
+	8. Websockets (The functions of this module are covered in the [platform](https://github.com/Tekenlight/evpoco/wiki/Platform) section) 
+		1. Websocket client 
+		2. Webscket server 
+	9. Generic utilities 
+2. Socket connection pool 
+3. TLS/SSL support (evlnetssl) 
+4. Crypto library (evlcrypto) 
+5. Postgresql interface for connections and statments (evpostgres) 
+6. Sqlite interface for connections and statments (evpostgres) 
+7. Redis interface for connections and data fetch and store (evredis) 
+8. SMTP Client 
 
 
