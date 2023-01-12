@@ -15,7 +15,22 @@ The components offer different features to an application
 	5. [Client-side (outgoing) request](https://github.com/Tekenlight/evpoco/wiki/Request-handling)
 	6. [Client-side (incoming) response](https://github.com/Tekenlight/evpoco/wiki/Response-handling)
 	7. TCP/IP Sockets: Operations on stream sockets are supported as part of the platform module
-		1. [**platform.debug_ss_ptr(tcp_conn)**](https://github.com/Tekenlight/evpoco/wiki/Platform#platformdebug_ss_ptrtcp_conn)
+		1. [platform.debug_ss_ptr(tcp_conn)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformdebug_ss_ptrtcp_conn)
+		2. [platform.get_sock_fd(ss)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformget_sock_fdss)
+		3. [platform.close_tcp_connection(tcp_conn)]()https://github.com/Tekenlight/evpoco/wiki/Platform#platformclose_tcp_connectiontcp_conn)
+		4. [platform.get_accepted_stream_socket()](https://github.com/Tekenlight/evpoco/wiki/Platform#platformget_accepted_stream_socket)
+		5. [platform.get_sock_fd(ss)])(https://github.com/Tekenlight/evpoco/wiki/Platform#platformget_sock_fdss)
+		6. [platform.get_sock_fd(ss)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformget_sock_fdss)
+		7. [platform.make_tcp_connection(server_address, port_num, [timeout])](https://github.com/Tekenlight/evpoco/wiki/Platform#platformmake_tcp_connectionserver_address-port_num-timeout)
+		8. [platform.recv_data_from_socket(ss, buf, size, [timeout])](https://github.com/Tekenlight/evpoco/wiki/Platform#platformrecv_data_from_socketss-buf-size-timeout)
+		9. [platform.send_cms_on_socket(ss, cms)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformsend_cms_on_socketss-cms)
+		10. [platform.send_data_on_acc_socket(ss, buf, size)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformsend_data_on_acc_socketss-buf-size)
+		11. [platform.send_data_on_socket(ss, buf, size)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformsend_data_on_socketss-buf-size)
+		12. [platform.shutdown_websocket(ss, type)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformshutdown_websocketss-type)
+		13. [platform.socket_active(ss)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformsocket_activess)
+		14. [platform.stop_tracking_conn_sock(ss)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformstop_tracking_conn_sockss)
+		15. [platform.track_ss_as_websocket(ss, [msg_handler])](https://github.com/Tekenlight/evpoco/wiki/Platform#platformtrack_ss_as_websocketss-msg_handler)
+
 	8. Websockets (The functions of this module are covered in the [platform](https://github.com/Tekenlight/evpoco/wiki/Platform) section)
 		1. Websocket client
 		2. Webscket server
