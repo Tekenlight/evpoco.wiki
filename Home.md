@@ -29,9 +29,8 @@ The components offer different features to an application
 		12. [platform.stop_tracking_conn_sock(ss)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformstop_tracking_conn_sockss)
 		13. [platform.track_ss_as_websocket(ss, [msg_handler])](https://github.com/Tekenlight/evpoco/wiki/Platform#platformtrack_ss_as_websocketss-msg_handler)
 
-	8. Websockets (The functions of this module are covered in the [platform](https://github.com/Tekenlight/evpoco/wiki/Platform) section)
-		1. Websocket client
-		2. Webscket server  
+	8. Websockets (The functions of this module are covered in the [platform](https://github.com/Tekenlight/evpoco/wiki/Platform) section)  
+		Both websocket client and websocket server are supported by this module. The module provides low level facilities to deal with web sockets, while the functionality of implementing the WEBSOCKET protocol is handled in lua by service_utils  
 		The module "platform" exposes the following functions to handle operations on websocket
 		[platform.get_ws_recvd_msg_handler()](https://github.com/Tekenlight/evpoco/wiki/Platform#platformget_ws_recvd_msg_handler)  
 		[platform.set_ws_recvd_msg_handler()](https://github.com/Tekenlight/evpoco/wiki/Platform#platformset_ws_recvd_msg_handler)  
