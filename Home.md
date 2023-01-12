@@ -33,14 +33,14 @@ The components offer different features to an application
 		1. Websocket client
 		2. Webscket server  
 		The module "platform" exposes the following functions to handle operations on websocket
-		[platform.get_ws_recvd_msg_handler()](https://github.com/Tekenlight/evpoco/wiki/Platform#platformget_ws_recvd_msg_handler)
-		[platform.set_ws_recvd_msg_handler()](https://github.com/Tekenlight/evpoco/wiki/Platform#platformset_ws_recvd_msg_handler)
-		[platform.get_socket_upgrade_to()](https://github.com/Tekenlight/evpoco/wiki/Platform#platformget_socket_upgrade_to)
-		[platform.set_socket_upgrade_to()](https://github.com/Tekenlight/evpoco/wiki/Platform#platformset_socket_upgrade_to)
-		[platform.set_ws_recvd_msg_handler()](https://github.com/Tekenlight/evpoco/wiki/Platform#platformset_ws_recvd_msg_handler)
-		[platform.shutdown_websocket(ss, type)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformshutdown_websocketss-type)
-		[platform.track_ss_as_websocket(ss, [msg_handler])](https://github.com/Tekenlight/evpoco/wiki/Platform#platformtrack_ss_as_websocketss-msg_handler)
-		[platform.websocket_active(ss)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformwebsocket_activess)
+		[platform.get_ws_recvd_msg_handler()](https://github.com/Tekenlight/evpoco/wiki/Platform#platformget_ws_recvd_msg_handler)  
+		[platform.set_ws_recvd_msg_handler()](https://github.com/Tekenlight/evpoco/wiki/Platform#platformset_ws_recvd_msg_handler)  
+		[platform.get_socket_upgrade_to()](https://github.com/Tekenlight/evpoco/wiki/Platform#platformget_socket_upgrade_to)  
+		[platform.set_socket_upgrade_to()](https://github.com/Tekenlight/evpoco/wiki/Platform#platformset_socket_upgrade_to)  
+		[platform.set_ws_recvd_msg_handler()](https://github.com/Tekenlight/evpoco/wiki/Platform#platformset_ws_recvd_msg_handler)  
+		[platform.shutdown_websocket(ss, type)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformshutdown_websocketss-type)  
+		[platform.track_ss_as_websocket(ss, [msg_handler])](https://github.com/Tekenlight/evpoco/wiki/Platform#platformtrack_ss_as_websocketss-msg_handler)    
+		[platform.websocket_active(ss)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformwebsocket_activess)  
 	9. Generic utilities
 2. Socket connection pool
 3. TLS/SSL support (evlnetssl)
