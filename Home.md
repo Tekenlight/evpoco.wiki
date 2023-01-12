@@ -41,11 +41,12 @@ The components offer different features to an application
 		[platform.websocket_active(ss)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformwebsocket_activess)  
 	9. Generic utilities
 2. Socket connection pool
-3. TLS/SSL support (evlnetssl)
-4. Crypto library (evlcrypto)
-5. Postgresql interface for connections and statments (evpostgres)
-6. Sqlite interface for connections and statments (evsqlite)
-7. Redis interface for connections and data fetch and store (evredis)
-8. SMTP Client
+3. Socket connection pool repository(evpoolrepos)
+4. TLS/SSL support (evlnetssl)
+5. Crypto library (evlcrypto)
+6. Postgresql interface for connections and statments (evpostgres)
+7. Sqlite interface for connections and statments (evsqlite)
+8. Redis interface for connections and data fetch and store (evredis)
+9. SMTP Client
 
 
