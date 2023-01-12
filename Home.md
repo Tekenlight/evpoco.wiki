@@ -14,7 +14,8 @@ The components offer different features to an application
 	4. [Server Side (outgoing) response](https://github.com/Tekenlight/evpoco/wiki/Response-handling)
 	5. [Client-side (outgoing) request](https://github.com/Tekenlight/evpoco/wiki/Request-handling)
 	6. [Client-side (incoming) response](https://github.com/Tekenlight/evpoco/wiki/Response-handling)
-	7. TCP/IP Sockets
+	7. TCP/IP Sockets: Operations on stream sockets are supported as part of the platform module
+		1. [**platform.debug_ss_ptr(tcp_conn)**](https://github.com/Tekenlight/evpoco/wiki/Platform#platformdebug_ss_ptrtcp_conn)
 	8. Websockets (The functions of this module are covered in the [platform](https://github.com/Tekenlight/evpoco/wiki/Platform) section)
 		1. Websocket client
 		2. Webscket server
