@@ -17,7 +17,7 @@ The components offer different features to an application
 	7. TCP/IP Sockets: Operations on stream sockets are supported as part of the platform module
 		1. [platform.debug_ss_ptr(tcp_conn)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformdebug_ss_ptrtcp_conn)
 		2. [platform.get_sock_fd(ss)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformget_sock_fdss)
-		3. [platform.close_tcp_connection(tcp_conn)]()https://github.com/Tekenlight/evpoco/wiki/Platform#platformclose_tcp_connectiontcp_conn)
+		3. [platform.close_tcp_connection(tcp_conn)](https://github.com/Tekenlight/evpoco/wiki/Platform#platformclose_tcp_connectiontcp_conn)
 		4. [platform.get_accepted_stream_socket()](https://github.com/Tekenlight/evpoco/wiki/Platform#platformget_accepted_stream_socket)
 		5. [platform.make_tcp_connection(server_address, port_num, [timeout])](https://github.com/Tekenlight/evpoco/wiki/Platform#platformmake_tcp_connectionserver_address-port_num-timeout)
 		6. [platform.recv_data_from_socket(ss, buf, size, [timeout])](https://github.com/Tekenlight/evpoco/wiki/Platform#platformrecv_data_from_socketss-buf-size-timeout)
