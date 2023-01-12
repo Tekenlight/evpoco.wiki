@@ -46,6 +46,7 @@ The components offer different features to an application
 6. [Postgresql interface for connections and statments (evpostgres)](https://github.com/Tekenlight/evpoco/wiki/Postgresql-client)
 7. [Sqlite interface for connections and statments (evsqlite)](https://github.com/Tekenlight/evpoco/wiki/Sqlite-client)
 8. [Redis interface for connections and data fetch and store (evredis)](https://github.com/Tekenlight/evpoco/wiki/Redis-client)
-9. [SMTP Client](https://github.com/Tekenlight/evpoco/wiki/Platform#platformmail_message_funcs)
+9. [SMTP Client](https://github.com/Tekenlight/evpoco/wiki/Mail-Message-functions)  
+   A module received by calling [platform.mail_message_funcs](https://github.com/Tekenlight/evpoco/wiki/Platform#platformmail_message_funcs) 
 
 
