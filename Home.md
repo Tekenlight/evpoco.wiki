@@ -31,7 +31,7 @@ The components offer different features to an application
 
 	8. Websockets (The functions of this module are covered in the [platform](https://github.com/Tekenlight/evpoco/wiki/Platform) section)
 		1. Websocket client
-		2. Webscket server
+		2. Webscket server  
 		platform.get_ws_recvd_msg_handler()
 		platform.set_ws_recvd_msg_handler()
 		platform.get_socket_upgrade_to()
