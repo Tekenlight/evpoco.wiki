@@ -1,9 +1,8 @@
-Provides a set of functions to access the contents of an HTTP request
-It provides the caller with various facilities inclusive of functions to deal with multipart requests
+Provides a set of functions to access the contents of an HTTP response
 
-The request object is accessed on in server side code as follows
+The response object is accessed on in server side code as follows
 ```
-local request = platform.get_http_request();
+local response = platform.get_http_response();
 ```
 
 On the client side it is returned by  ***platform.receive_http_response*** as follows
@@ -13,23 +12,28 @@ local response = platform.receive_http_response(http_conn, recv_timeout);
 
 ### response.get_chunked_trfencoding(response);
 ```
+Gets if the header field "transfer-encoding" is set to "chunked"
 
 Paraters:
     response: handle to HTTP response object
 Return:
-    none
+    flg: boolean, true in case of chunked transfer encoding, false otherwise
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+
 ```
 
 ### response.get_content_length(response);
 ```
+Fetches the value of header field "Content-Length", in case of fixed length encoding of
+response body
+
 
 Paraters:
     response: handle to HTTP response object
 Return:
-    none
+    length: Integer, length of the response body
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
@@ -37,11 +41,13 @@ ERROR:
 
 ### response.get_content_type(response);
 ```
+Gets the value of the header field "Content-Type"
 
 Paraters:
     response: handle to HTTP response object
 Return:
-    none
+    type: string, value of content type,
+          e.g. application/json, multipart/form-data, application/x-www-form-urlencoded ...
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
@@ -49,23 +55,28 @@ ERROR:
 
 ### response.get_cookies(response);
 ```
+Fetches a table of cookies set in the response message header
 
 Paraters:
     response: handle to HTTP response object
 Return:
-    none
+    cookies: table, collection
+             { (name, version, comment, domain, path, priority, secure, maxage, httponlt) }
+             of cookies
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### response.get_hdr_field(response);
+### response.get_hdr_field(response, name);
 ```
+Generic function to get the value of a given header field
 
 Paraters:
     response: handle to HTTP response object
+    name: string, the name of the header field
 Return:
-    none
+    value: string, value of the header field if present, else ""
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
@@ -73,11 +84,12 @@ ERROR:
 
 ### response.get_hdr_fields(response);
 ```
+Generic function to get all header fields of a message
 
 Paraters:
     response: handle to HTTP response object
 Return:
-    none
+    hdr_flds: table, a collection { (n,v) } of all header fields
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
@@ -85,11 +97,13 @@ ERROR:
 
 ### response.get_keep_alive(response);
 ```
+Checks whether the value of the header field "Connection" is set to "keep-alive" or
+version is HTTP 1.1 and value of the field "Connection" is not set to "Close"
 
 Paraters:
     response: handle to HTTP response object
 Return:
-    none
+    flg: boolean, true if keep-alive is set, false otherwise
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
@@ -97,11 +111,12 @@ ERROR:
 
 ### response.get_message_body_str(response);
 ```
+Retrieves the response body as a lua string.
 
 Paraters:
     response: handle to HTTP response object
 Return:
-    none
+    body_str: string, response body
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
@@ -109,11 +124,12 @@ ERROR:
 
 ### response.get_status(response);
 ```
+Fetches the value of response-status set in the input object
 
 Paraters:
     response: handle to HTTP response object
 Return:
-    none
+    status: integer
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
@@ -121,11 +137,12 @@ ERROR:
 
 ### response.get_trf_encoding(response);
 ```
+Retrieves the value of the header field "Transfer-Encoding"
 
 Paraters:
     response: handle to HTTP response object
 Return:
-    none
+    encoding: string, "chunked" or "identity"
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
@@ -133,11 +150,12 @@ ERROR:
 
 ### response.get_version(response);
 ```
+Retrieve the HTTP Version mentioned in the start line of the HTTP message
 
 Paraters:
     response: handle to HTTP response object
 Return:
-    none
+    version: string
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
@@ -145,11 +163,12 @@ ERROR:
 
 ### response.read(response);
 ```
+Reads the next incremental 4096 (max) bytes of the response body
 
 Paraters:
     response: handle to HTTP response object
 Return:
-    none
+    body: string 
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
@@ -157,6 +176,10 @@ ERROR:
 
 ### response.send(response);
 ```
+Sends the response header to the peer for a server response
+Essentially server response is expected to be sent in 2 steps
+Step 1: status line and header as part of response:send(), and
+Step 2: Response body as part of response:write()
 
 Paraters:
     response: handle to HTTP response object
@@ -169,6 +192,7 @@ ERROR:
 
 ### response.set_chunked_trfencoding(response);
 ```
+Sets value of the header field "Transfer-Encoding" to "chunked"
 
 Paraters:
     response: handle to HTTP response object
@@ -179,11 +203,13 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### response.set_content_length(response);
+### response.set_content_length(response, length);
 ```
+Sets value of the header field "Content-Length" to the passed length
 
 Paraters:
     response: handle to HTTP response object
+    length: integer
 Return:
     none
 
@@ -191,11 +217,13 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### response.set_content_type(response);
+### response.set_content_type(response, content_type);
 ```
+Sets the value of the header field "Content-Type", to the passed type
 
 Paraters:
     response: handle to HTTP response object
+    content_type: string
 Return:
     none
 
@@ -203,11 +231,13 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### response.set_date(response);
+### response.set_date(response, date_string);
 ```
+Sets the date and time of the server response
 
 Paraters:
     response: handle to HTTP response object
+	date_string: string representation of date
 Return:
     none
 
@@ -215,13 +245,15 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### response.set_hdr_field(response);
+### response.set_hdr_field(response, hdr_field, value);
 ```
+Generic function to set the value of a given header field
 
 Paraters:
     response: handle to HTTP response object
 Return:
-    none
+    hdr_fld_name: string
+    value: string
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
@@ -229,6 +261,7 @@ ERROR:
 
 ### response.set_keep_alive(response);
 ```
+Sets the value of the header field "Connection" to "keep-alive"
 
 Paraters:
     response: handle to HTTP response object
@@ -239,11 +272,13 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### response.set_status(response);
+### response.set_status(response, value);
 ```
+Sets the "status" of the response to the passed value
 
 Paraters:
     response: handle to HTTP response object
+	value: integer, (one of valid HTTP response status values, 100s, 200s, 300s, 400s and 500s
 Return:
     none
 
@@ -251,35 +286,42 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### response.set_trf_encoding(response);
+### response.set_trf_encoding(response, encoding_type);
 ```
+Sets the value of the header field "Transfer-Encoding" to the passed input
 
 Paraters:
     response: handle to HTTP response object
 Return:
     none
+    encoding_type: string
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### response.set_version(response);
+### response.set_version(response, version);
 ```
+Sets the HTTP version of the message to the value as passed in the version
 
 Paraters:
     response: handle to HTTP response object
 Return:
     none
+    version: string
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### response.write(response);
+### response.write(response, string_data, [size]);
 ```
+Writes the passed string data to the request stream
 
 Paraters:
     response: handle to HTTP response object
+	string_data: string
+	size: integer, optional (used while sending binary responses)
 Return:
     none
 

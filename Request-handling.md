@@ -432,6 +432,10 @@ Return:
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+
+NOTE:
+    TBD: The API needs to be enhanced to handle sending of binary data, currently it supports only
+         sending of string data
 ```
 
 
