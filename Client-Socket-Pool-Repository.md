@@ -27,6 +27,40 @@ local connection_pool = repos_lib.new(poolname);
 ```
 
 ## Operations on the connection pool
+### connection_pool.add_to_pool()
+```
 
+Paraters:
+    none
+Return:
+    none
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
+### connection_pool.get_from_pool()
+```
+
+Paraters:
+    none
+Return:
+    none
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
+### connection_pool.share_from_pool()
+```
+
+Paraters:
+    none
+Return:
+    none
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
 
 
