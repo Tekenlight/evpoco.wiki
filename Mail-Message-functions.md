@@ -33,6 +33,7 @@ ERROR:
 
 ### mail_message_funcs.set_sender(email_msg, sender_email_id)
 ```
+Sets the sender email_id
 
 Paraters:
     email_msg: Handle to an object which manages the content of an email message
@@ -102,6 +103,7 @@ ERROR:
 
 ### mail_message_funcs.add_attachment(emai_msg, attachment_data, size, attachment_name, content_type)
 ```
+Adds an attachment to the list of attachments to be sent
 
 Paraters:
     email_msg: Handle to an object which manages the content of an email message
