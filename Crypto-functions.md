@@ -197,7 +197,21 @@ ERROR:
 ```
 
 ## RSA Decryption
-### evl_crypto.rsa_decrypt_enc_symm_key(cipher_text, length, rsa_key)
+### evl_crypto.rsa_decrypt_enc_symm_key(cipher_text, rsa_key)
+```
+Decrypts the encrypted symmetric key, using the private key in the rsa_key
+
+Paraters:
+    cipher_text: userdata, Encrypted symmetric key
+	rsa_key: userdata, handle to rsa_key object
+Return:
+    symm_key: userdata, symm_key object
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
+### evl_crypto.rsa_decrypt_udata_enc_symm_key(cipher_text, length, rsa_key)
 ```
 Decrypts the encrypted symmetric key, using the private key in the rsa_key
 
@@ -212,25 +226,15 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### evl_crypto.rsa_decrypt_udata_enc_symm_key()
+### evl_crypto.rsa_decrypt_b64_enc_symm_key(b64_cipher_text, rsa_key)
 ```
+Decrypts the encrypted symmetric key, using the private key in the rsa_key
 
 Paraters:
-    none
+    b64_cipher_text: string, Encrypted symmetric key in base64 format
+	rsa_key: userdata, handle to rsa_key object
 Return:
-    none
-
-ERROR:
-    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
-```
-
-### evl_crypto.rsa_decrypt_b64_enc_symm_key()
-```
-
-Paraters:
-    none
-Return:
-    none
+    symm_key: userdata, symm_key object
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
