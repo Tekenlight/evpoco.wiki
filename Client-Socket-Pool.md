@@ -33,7 +33,7 @@ Paraters:
 	host: string
 	name: string (e.g. 'AAA', 'ROC', ...)
 Return:
-	ss_ptr: handle to client socket
+	ss_ptr: handle to client socket, nil if there is no entry
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall

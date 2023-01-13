@@ -4,6 +4,8 @@ A set of functions to manage connections in a connection pool. It is a repositor
 where pool_repos is a collection of connections and associated functions to manage the collection  
 ***{ (name, [ss_ptr]) }***   
 
+One of the special features of a pool in the repository is that it is possible to share the same connection by multiple threads.
+
 ## Synopsis
 
 ### Initialization of the repository
@@ -27,11 +29,14 @@ local connection_pool = repos_lib.new(poolname);
 ```
 
 ## Operations on the connection pool
-### connection_pool.add_to_pool()
+### connection_pool.add_to_pool(connection_pool, name, ss_ptr);
 ```
+Adds a given connection handle (ss_ptr) to the connection pool of name "name".
 
 Paraters:
-    none
+    connection_pool: handle to connection pool repository
+	name: Name of the connection pool
+	ss_ptr : streamsocket
 Return:
     none
 
@@ -39,25 +44,29 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### connection_pool.get_from_pool()
+### connection_pool.get_from_pool(connection_pool, name);
 ```
+Removes the connection from the pool and returns the handle, nil if there is no entry
 
 Paraters:
-    none
+    connection_pool: handle to connection pool repository
+	name: Name of the connection pool
 Return:
-    none
+    ss_ptr: streamsocket or nil
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### connection_pool.share_from_pool()
+### connection_pool.share_from_pool(connection_pool, name);
 ```
+Fetches a connection from the pool if the pool is marked sharable
 
 Paraters:
-    none
+    connection_pool: handle to connection pool repository
+	name: Name of the connection pool
 Return:
-    none
+    ss_ptr: streamsocket or nil
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
