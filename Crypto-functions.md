@@ -140,7 +140,8 @@ ERROR:
 ```
 
 ### evl_crypto.get_rsa_private_key(rsa_key)
-`Given the rsa_key object, returns the private key in string (base64) format
+```
+Given the rsa_key object, returns the private key in string (base64) format
 
 Paraters:
     rsa_key: handle to RSA key
@@ -148,7 +149,6 @@ Return:
     private_key: string
 
 ERROR:
- ``
 ```
 
 ### evl_crypto.load_rsa_public_key(public_key)
