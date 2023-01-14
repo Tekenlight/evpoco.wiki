@@ -19,11 +19,16 @@ The function pin_loaded_so ensures that the loaded dll remains in the process an
 ## Connection Establishment
 ### pg_lib.new(host, port, dbname, user, password);
 ```
+This function opens a new database connection to the server using the parameters
 
 Paraters:
-    none
+    host: string
+	port: string
+	dbname: string
+	user: string
+	password: string
 Return:
-    none
+    conn: connection handle, nil is returned in case of error
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
