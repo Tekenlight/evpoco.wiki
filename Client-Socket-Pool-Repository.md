@@ -35,8 +35,8 @@ Adds a given connection handle (ss_ptr) to the connection pool of name "name".
 
 Paraters:
     connection_pool: handle to connection pool repository
-	name: Name of the connection pool
-	ss_ptr : streamsocket
+    name: Name of the connection pool
+    ss_ptr : streamsocket
 Return:
     none
 
@@ -50,7 +50,7 @@ Removes the connection from the pool and returns the handle, nil if there is no 
 
 Paraters:
     connection_pool: handle to connection pool repository
-	name: Name of the connection pool
+    name: Name of the connection pool
 Return:
     ss_ptr: streamsocket or nil
 
@@ -64,7 +64,7 @@ Fetches a connection from the pool if the pool is marked sharable
 
 Paraters:
     connection_pool: handle to connection pool repository
-	name: Name of the connection pool
+    name: Name of the connection pool
 Return:
     ss_ptr: streamsocket or nil
 

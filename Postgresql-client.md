@@ -10,7 +10,7 @@ void * pin_loaded_so(const char * );
 ]]
 local flg, lib = pcall(ffi.C.pin_loaded_so, ffi.cast("const char*", "libevpostgres.so"));
 if (not flg) then
-	error("Could not load library [libevpostgres.so] : "..lib);
+    error("Could not load library [libevpostgres.so] : "..lib);
 end
 ```
 The repository is maintainer per instance of evlua/evluaserver and will not get reinitialized if already initialized once ([ffi](https://github.com/Tekenlight/luaffifb) is the foreign function interface to lua)
@@ -23,10 +23,10 @@ This function opens a new database connection to the server using the parameters
 
 Paraters:
     host: string
-	port: string
-	dbname: string
-	user: string
-	password: string
+    port: string
+    dbname: string
+    user: string
+    password: string
 Return:
     conn: connection handle, nil is returned in case of error
 

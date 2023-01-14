@@ -13,9 +13,9 @@ Adds connection to the pool
 
 Paraters:
     type: string (e.g. SMTP, HTTP etc.)
-	host: string
-	name: string (e.g. 'AAA', 'ROC', ...)
-	ss_ptr: handle to client socket
+    host: string
+    name: string (e.g. 'AAA', 'ROC', ...)
+    ss_ptr: handle to client socket
 Return:
     none
 
@@ -30,10 +30,10 @@ Gets a connection from the pool given the key inputs
 
 Paraters:
     type: string (e.g. SMTP, HTTP etc.)
-	host: string
-	name: string (e.g. 'AAA', 'ROC', ...)
+    host: string
+    name: string (e.g. 'AAA', 'ROC', ...)
 Return:
-	ss_ptr: handle to client socket, nil if there is no entry
+    ss_ptr: handle to client socket, nil if there is no entry
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall

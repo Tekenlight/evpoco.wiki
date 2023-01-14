@@ -14,7 +14,7 @@ Generates SHA1 digest for the given text data and optional salt
 
 Paraters:
     text: string
-	salt: string, optional
+    salt: string, optional
 Return:
     digest: string
 
@@ -28,7 +28,7 @@ Generates SHA256 digest for the given text data and optional salt
 
 Paraters:
     text: string
-	salt: string, optional
+    salt: string, optional
 Return:
     digest: string
 
@@ -42,7 +42,7 @@ Generates SHA384 digest for the given text data and optional salt
 
 Paraters:
     text: string
-	salt: string, optional
+    salt: string, optional
 Return:
     digest: string
 
@@ -56,7 +56,7 @@ Generates SHA512 digest for the given text data and optional salt
 
 Paraters:
     text: string
-	salt: string, optional
+    salt: string, optional
 Return:
     digest: string
 
@@ -71,9 +71,9 @@ further passed ke is used in the process of digest generation.
 
 Paraters:
     digest_name: string, valid cryptographic digest name, like SHA256, SHA512
-	text: strin
-	key: Key used in generation
-	raw: boolean, if true the raw digest is returned as a string, else HEX encoded digest is returned
+    text: strin
+    key: Key used in generation
+    raw: boolean, if true the raw digest is returned as a string, else HEX encoded digest is returned
 Return:
     digest: string, either raw or hex
 
@@ -187,10 +187,10 @@ Encrypts a symmetric key with using the public key in the rsa_key object
 
 Paraters:
     symm_key: symmetric key handle
-	rsa_key: RSA key handle
+    rsa_key: RSA key handle
 Return:
     length: integer, Length of the encrypted buffer
-	buffer: lightuserdata, Encripted buffer
+    buffer: lightuserdata, Encripted buffer
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
@@ -203,7 +203,7 @@ Decrypts the encrypted symmetric key, using the private key in the rsa_key
 
 Paraters:
     cipher_text: userdata, Encrypted symmetric key
-	rsa_key: userdata, handle to rsa_key object
+    rsa_key: userdata, handle to rsa_key object
 Return:
     symm_key: userdata, symm_key object
 
@@ -217,8 +217,8 @@ Decrypts the encrypted symmetric key, using the private key in the rsa_key
 
 Paraters:
     cipher_text: userdata, Encrypted symmetric key
-	lenght: integer, length of the ciphertext buffer
-	rsa_key: userdata, handle to rsa_key object
+    lenght: integer, length of the ciphertext buffer
+    rsa_key: userdata, handle to rsa_key object
 Return:
     symm_key: userdata, symm_key object
 
@@ -232,7 +232,7 @@ Decrypts the encrypted symmetric key, using the private key in the rsa_key
 
 Paraters:
     b64_cipher_text: string, Encrypted symmetric key in base64 format
-	rsa_key: userdata, handle to rsa_key object
+    rsa_key: userdata, handle to rsa_key object
 Return:
     symm_key: userdata, symm_key object
 
@@ -247,10 +247,10 @@ Encrypts the given plain text, using the key
 
 Paraters:
     plain_text: string
-	key: cipher_key handle
+    key: cipher_key handle
 Return:
     length: integer, size of the buffer
-	cipher_text: userdata
+    cipher_text: userdata
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
@@ -264,7 +264,7 @@ Decrypts the ciphertext using the key and returns plaintext
 
 Paraters:
     cipher_text: userdata
-	key: symm_key
+    key: symm_key
 Return:
     plain_text: string
 
@@ -278,8 +278,8 @@ Decrypts the ciphertext, in the form of a memory buffer along with length using 
 
 Paraters:
     cipher_text: userdata
-	bufferlen: integer, size of userdata
-	key: symm_key
+    bufferlen: integer, size of userdata
+    key: symm_key
 Return:
     plain_text: string
 
@@ -293,7 +293,7 @@ Decrypts the input ciphertext n base64 format, using the key and returns plainte
 
 Paraters:
     b64_cipher_text: string
-	key: symm_key
+    key: symm_key
 Return:
     plain_text: string
 

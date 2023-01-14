@@ -237,7 +237,7 @@ Sets the date and time of the server response
 
 Paraters:
     response: handle to HTTP response object
-	date_string: string representation of date
+    date_string: string representation of date
 Return:
     none
 
@@ -278,7 +278,7 @@ Sets the "status" of the response to the passed value
 
 Paraters:
     response: handle to HTTP response object
-	value: integer, (one of valid HTTP response status values, 100s, 200s, 300s, 400s and 500s
+    value: integer, (one of valid HTTP response status values, 100s, 200s, 300s, 400s and 500s
 Return:
     none
 
@@ -320,8 +320,8 @@ Writes the passed string data to the request stream
 
 Paraters:
     response: handle to HTTP response object
-	string_data: string
-	size: integer, optional (used while sending binary responses)
+    string_data: string
+    size: integer, optional (used while sending binary responses)
 Return:
     none
 

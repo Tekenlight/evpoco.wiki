@@ -37,7 +37,7 @@ Sets the sender email_id
 
 Paraters:
     email_msg: Handle to an object which manages the content of an email message
-	sender_email_id: string, email_id of the sender
+    sender_email_id: string, email_id of the sender
 Return:
     none
 
@@ -51,8 +51,8 @@ Adds the passed email id to the list of recipients
 
 Paraters:
     email_msg: Handle to an object which manages the content of an email message
-	recipient_email_id: string
-	recipient_type: TO - 0, CC - 1, BCC - 2
+    recipient_email_id: string
+    recipient_type: TO - 0, CC - 1, BCC - 2
 Return:
     none
 
@@ -79,7 +79,7 @@ Sets the subject line
 
 Paraters:
     email_msg: Handle to an object which manages the content of an email message
-	subject_line: string
+    subject_line: string
 Return:
     none
 
@@ -93,7 +93,7 @@ Adds the email content
 
 Paraters:
     email_msg: Handle to an object which manages the content of an email message
-	email_content: string
+    email_content: string
 Return:
     none
 
@@ -107,10 +107,10 @@ Adds an attachment to the list of attachments to be sent
 
 Paraters:
     email_msg: Handle to an object which manages the content of an email message
-	attachment_data: userdata
-	size: integer
-	attachment_name: string
-	content_type: string, MIME type
+    attachment_data: userdata
+    size: integer
+    attachment_name: string
+    content_type: string, MIME type
 Return:
     flg: boolean, true in case of chunked transfer encoding, false otherwise
 
