@@ -5,6 +5,9 @@ Library implements a latent connection pool, within which connections are mainta
 When "new" is invoked, it checks if there already a connection in the pool, if so the same is returned else a new connection is established and returned.  
 Upon closing the connection or upon garbage collection by lua, the connection handle if still live is added back to the pool.
 
+The library is inspired by the design in the library [luadbi](https://github.com/mwild1/luadbi)
+
+
 ## Synopsis
 ```
 local ffi = require("ffi");
