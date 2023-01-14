@@ -10,17 +10,56 @@ local form = request:parse_req_form();
 
 ### form.empty(form)
 ```
+Examines if the given HTML form is empty
+
+Paraters:
+    form: userdata, HTML form handle
+Return:
+    flg: boolean, true if empty, false otherwise
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### form.begin_iteration(form)
 ```
+Begins iterating through the list of form fiels
+
+Paraters:
+    form: userdata, HTML form handle
+Return:
+    name: string, field name, nil if there are no fields
+    value: string, nil if there are no fields
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### form.next_iteration(form)
 ```
+Gets the next form field
+
+Paraters:
+    form: userdata, HTML form handle
+Return:
+    name: string, field name, nil if there are no more fields
+    value: string, nil if there are no more fields
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### form.get_form_field(form, field_name)
 ```
+Retrieves the value of a form field
+
+Paraters:
+    form: userdata, HTML form handle
+    field_name: string, form field name
+Return:
+    value: string
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
