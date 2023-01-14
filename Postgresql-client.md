@@ -6,6 +6,9 @@ When "new" is invoked, it checks if there already a connection in the pool, if s
 Upon closing the connection or upon garbage collection by lua, the connection handle if still live is added back to the pool.
 
 The library is inspired by the design in the library [luadbi](https://github.com/mwild1/luadbi)
+Two major changes are done to the design
+* Implementation of asynchronous Postgresql interface (with support from the libpq async functions)
+* Support for major Postgresql schema datatypes, short, int, long, binary, date, string etc...
 
 
 ## Synopsis
