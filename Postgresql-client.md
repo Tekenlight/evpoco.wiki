@@ -49,7 +49,7 @@ Paraters:
 	sql_stmt_srouce: string, used as key to cache prepared statements
 	sql_stmt: string, SQL text
 Return:
-    conn: connection handle, nil is returned in case of error
+    statement: userdata, handle to a statement ,nil is returned in case of error
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
@@ -110,4 +110,106 @@ ERROR:
 ```
 
 ## Statement Operations
+### statement.execute(statement);
+```
+Executes a prepared statement
+In case of error, the connection state is marked as having error
+
+Paraters:
+    statement, userdata, handle to statement object
+Return:
+    status: boolean, true - successful, false - otherwise
+	[msg]: error message in case of unsuccessful execution
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
+### statement.rowcount(statement);
+```
+Returns the number of rows retrieved after the execution of a select operation.
+
+Paraters:
+    statement, userdata, handle to statement object
+Return:
+    count: integer
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
+### statement.rows(statement, columns);
+```
+Iterate over returned data returns the data as a numerically indexed table
+
+for row in sth:rows() do
+    print(row[1])
+    print(row[2])
+end
+
+Paraters:
+    statement, userdata, handle to statement object
+Return:
+    row: table, result row columns numerically indexed in the table
+         nil at the end of rows
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
+### statement.affected(statement);
+```
+Returns the number of rows affected by an insert, update or delete operation.  
+Does not return the number of rows retrieved by a select.
+
+Paraters:
+    statement, userdata, handle to statement object
+Return:
+    row: table, result row columns numerically indexed in the table
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
+### statement.columns(statement);
+```
+Returns an ordered table of column names from the result set.
+
+Paraters:
+    statement, userdata, handle to statement object
+Return:
+    column_names: table
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
+### statement.fetch(statement);
+```
+Returns the next single row (as a numerically indexed table) in the result set of
+a select operation.
+
+Paraters:
+    statement, userdata, handle to statement object
+Return:
+    row: table (numerically indexed), nil in case there are no more rows
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
+### statement.close(statement);
+```
+Closes the statement handle.  Once a statement has been closed any further operations
+on that object will produce an error.
+
+Paraters:
+    statement, userdata, handle to statement object
+Return:
+    none
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
 
