@@ -28,14 +28,29 @@ end
 The library is maintained per instance of evlua/evluaserver and will not get reinitialized if already initialized once ([ffi](https://github.com/Tekenlight/luaffifb) is the foreign function interface to lua)
 The function pin_loaded_so ensures that the loaded dll remains in the process and will not get removed once the dlclose function is called, this is necessary to retain some of the static variables initialized in libevpoolrepos.so.
 
+## Connection Establishment
+### db.New(db_file_name, flags);
+```
+Opens a new database connection to the server using the parameters
+local connection = db.New(db_file_name, flags);
+
+Paraters:
+    db_file_name: string
+    flags: integer
+Return:
+    connection: userdata, connection handle, nil is returned in case of error
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
 ## Connection Operations
-### connection.prepare(connection, sql_stmt_source, sql_stmt);
+### connection.prepare(connection, sql_stmt);
 ```
 Prepares a sql statement to be executed in the database
 
 Paraters:
     connection: userdata
-	sql_stmt_srouce: string, used as key to cache prepared statements
 	sql_stmt: string, SQL text
 Return:
     statement: userdata, handle to a statement ,nil is returned in case of error
@@ -44,7 +59,205 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
+### connection.ping(connection);
+```
+Checks if the connection is live
+
+Paraters:
+    connection: userdata
+Return:
+    flg: boolean, true if live
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
+### connection.quote(connection, sql_stmt);
+```
+Escapes the certain characters like single-quote, back-slash etc... in order to make
+an SQL statement proper for execution.
+
+Paraters:
+    connection: userdata
+    sql_stmt: string
+Return:
+    none
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
+### connection.close(connection);
+```
+Closes the database connection
+
+Paraters:
+    connection: userdata
+Return:
+    none
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
+### connection.autocommit(connection);
+```
+Sets the connection in autocommit mode
+
+Paraters:
+    connection: userdata
+Return:
+    none
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
+### connection.last_id(connection);
+```
+Retrieves the last inserted rowid
+
+Paraters:
+    connection: userdata
+Return:
+    rowid: integer
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
+### connection.commit(connection);
+```
+Commits the transaction to database
+
+Paraters:
+    connection: userdata
+Return:
+    none
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
+### connection.rollback(connection);
+```
+Rolls back the transaction
+
+Paraters:
+    connection: userdata
+Return:
+    none
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
 
 
 ## Statement Operations
+### statement.execute(statement);
+```
+Executes a prepared statement
+In case of error, the connection state is marked as having error
+
+Paraters:
+    statement, userdata, handle to statement object
+Return:
+    status: boolean, true - successful, false - otherwise
+	[msg]: error message in case of unsuccessful execution
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
+### statement.rowcount(statement);
+```
+Returns the number of rows retrieved after the execution of a select operation.
+
+Paraters:
+    statement, userdata, handle to statement object
+Return:
+    count: integer
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
+### statement.rows(statement, columns);
+```
+Iterate over returned data returns the data as a numerically indexed table
+for row in sth:rows() do
+    -- rows() with no arguments (or false) returns
+    -- the data as a numerically indexed table
+    -- passing it true returns a table indexed by
+    -- column names
+    print(row[1])
+    print(row[2])
+end
+
+
+Paraters:
+    statement, userdata, handle to statement object
+Return:
+    row: table, result row columns numerically indexed in the table or table with named columns
+         nil at the end of rows
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
+### statement.affected(statement);
+```
+Returns the number of rows affected by an insert, update or delete operation.  
+Does not return the number of rows retrieved by a select.
+
+Paraters:
+    statement, userdata, handle to statement object
+Return:
+    row: table, result row columns numerically indexed in the table
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
+### statement.columns(statement);
+```
+Returns an ordered table of column names from the result set.
+
+Paraters:
+    statement, userdata, handle to statement object
+Return:
+    column_names: table
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
+### statement.fetch(statement);
+```
+Returns the next single row (as a numerically indexed table) in the result set of
+a select operation.
+
+Paraters:
+    statement, userdata, handle to statement object
+Return:
+    row: table (numerically indexed), nil in case there are no more rows
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
+### statement.close(statement);
+```
+Closes the statement handle.  Once a statement has been closed any further operations
+on that object will produce an error.
+
+Paraters:
+    statement, userdata, handle to statement object
+Return:
+    none
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
 
