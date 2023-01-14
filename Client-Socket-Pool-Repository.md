@@ -20,7 +20,7 @@ void * pin_loaded_so(const char *);
 ]]
 local lib = ffi.C.pin_loaded_so("libevpoolrepos.so");
 ```
-The repository is maintainer per instance of evlua/evluaserver and will not get reinitialized if already initialized once ([ffi](https://github.com/Tekenlight/luaffifb) is the foreign function interface to lua)
+The repository is maintained per instance of evlua/evluaserver and will not get reinitialized if already initialized once ([ffi](https://github.com/Tekenlight/luaffifb) is the foreign function interface to lua)
 The function pin_loaded_so ensures that the loaded dll remains in the process and will not get removed once the dlclose function is called, this is necessary to retain some of the static variables initialized in libevpoolrepos.so.
 
 ### Creating new pool
