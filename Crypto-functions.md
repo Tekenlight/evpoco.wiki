@@ -8,7 +8,7 @@ local evl_crypto = (package.loadlib('libevlcrypto.so','luaopen_libevlcrypto'))()
 
 ## Hashing and MAC functions
 
-### evl_crypto.s_sha1_hash(text, [salt])
+### evl_crypto.s_sha1_hash(text, [salt]);
 ```
 Generates SHA1 digest for the given text data and optional salt
 
@@ -22,7 +22,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### evl_crypto.s_sha256_hash()
+### evl_crypto.s_sha256_hash(text, [salt]);
 ```
 Generates SHA256 digest for the given text data and optional salt
 
@@ -36,7 +36,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### evl_crypto.s_sha384_hash()
+### evl_crypto.s_sha384_hash(text, [salt]);
 ```
 Generates SHA384 digest for the given text data and optional salt
 
@@ -50,7 +50,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### evl_crypto.s_sha512_hash()
+### evl_crypto.s_sha512_hash(text, [salt]);
 ```
 Generates SHA512 digest for the given text data and optional salt
 
@@ -64,7 +64,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### evl_crypto.hmac_digest(digest_name, text, key, raw)
+### evl_crypto.hmac_digest(digest_name, text, key, raw);
 ```
 Generates cryptofraphic digest for the given text based, the digest name can be passed as a preference
 further passed ke is used in the process of digest generation.
@@ -83,10 +83,10 @@ ERROR:
 
 ## Symmetric key management
 
-### evl_crypto.generate_symmetric_key(key_name)
+### evl_crypto.generate_symmetric_key(key_name);
 ```
 Generates a symmetric key for encryption/decryption based on input key_name
-(e.g. AES256, AES128, 3DES, DES etc...)
+(e.g. AES256, AES128, 3DES, DES etc...);
 
 Paraters:
     key_name: string
@@ -97,7 +97,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### evl_crypto.generate_aes_key(key_size)
+### evl_crypto.generate_aes_key(key_size);
 ```
 Generates a symmetric key for encryption/decryption based on input key_size
 
@@ -113,7 +113,7 @@ ERROR:
 
 ## RSA Key management
 
-### evl_crypto.generate_rsa_key_pair(key_length)
+### evl_crypto.generate_rsa_key_pair(key_length);
 ```
 Returns a (public, private) kep-pair given the key length.
 
@@ -126,7 +126,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### evl_crypto.get_rsa_public_key(rsa_key)
+### evl_crypto.get_rsa_public_key(rsa_key);
 ```
 Given the rsa_key object, returns the public key in string (base64) format
 
@@ -139,7 +139,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### evl_crypto.get_rsa_private_key(rsa_key)
+### evl_crypto.get_rsa_private_key(rsa_key);
 ```
 Given the rsa_key object, returns the private key in string (base64) format
 
@@ -151,7 +151,7 @@ Return:
 ERROR:
 ```
 
-### evl_crypto.load_rsa_public_key(public_key)
+### evl_crypto.load_rsa_public_key(public_key);
 ```
 Given a public key in string format (typically read from a file),
 returns the rsa_key object
@@ -165,7 +165,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### evl_crypto.load_rsa_private_key()
+### evl_crypto.load_rsa_private_key(private_key);
 ```
 Given a private key in string format (typically read from a file),
 returns the rsa_key object
@@ -181,7 +181,7 @@ ERROR:
 
 ## RSA Encryption
 
-### evl_crypto.rsa_encrypt_symm_key(symm_key, rsa_key)
+### evl_crypto.rsa_encrypt_symm_key(symm_key, rsa_key);
 ```
 Encrypts a symmetric key with using the public key in the rsa_key object
 
@@ -197,7 +197,7 @@ ERROR:
 ```
 
 ## RSA Decryption
-### evl_crypto.rsa_decrypt_enc_symm_key(cipher_text, rsa_key)
+### evl_crypto.rsa_decrypt_enc_symm_key(cipher_text, rsa_key);
 ```
 Decrypts the encrypted symmetric key, using the private key in the rsa_key
 
@@ -211,7 +211,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### evl_crypto.rsa_decrypt_udata_enc_symm_key(cipher_text, length, rsa_key)
+### evl_crypto.rsa_decrypt_udata_enc_symm_key(cipher_text, length, rsa_key);
 ```
 Decrypts the encrypted symmetric key, using the private key in the rsa_key
 
@@ -226,7 +226,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### evl_crypto.rsa_decrypt_b64_enc_symm_key(b64_cipher_text, rsa_key)
+### evl_crypto.rsa_decrypt_b64_enc_symm_key(b64_cipher_text, rsa_key);
 ```
 Decrypts the encrypted symmetric key, using the private key in the rsa_key
 
@@ -241,13 +241,16 @@ ERROR:
 ```
 
 ## Symmetric encryption
-### evl_crypto.encrypt_text()
+### evl_crypto.encrypt_text(plain_text, key);
 ```
+Encrypts the given plain text, using the key
 
 Paraters:
-    none
+    plain_text: string
+	key: cipher_key handle
 Return:
-    none
+    length: integer, size of the buffer
+	cipher_text: userdata
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
@@ -255,37 +258,44 @@ ERROR:
 
 ## Symmetric Decryption
 
-### evl_crypto.decrypt_cipher_text()
+### evl_crypto.decrypt_cipher_text(cipher_text, key);
 ```
+Decrypts the ciphertext using the key and returns plaintext
 
 Paraters:
-    none
+    cipher_text: userdata
+	key: symm_key
 Return:
-    none
+    plain_text: string
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### evl_crypto.decrypt_udata_cipher_text()
+### evl_crypto.decrypt_udata_cipher_text(cipher_text, bufferlen, key);
 ```
+Decrypts the ciphertext, in the form of a memory buffer along with length using the key and returns plaintext
 
 Paraters:
-    none
+    cipher_text: userdata
+	bufferlen: integer, size of userdata
+	key: symm_key
 Return:
-    none
+    plain_text: string
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### evl_crypto.decrypt_b64_cipher_text()
+### evl_crypto.decrypt_b64_cipher_text(b64_cipher_text, key);
 ```
+Decrypts the input ciphertext n base64 format, using the key and returns plaintext
 
 Paraters:
-    none
+    b64_cipher_text: string
+	key: symm_key
 Return:
-    none
+    plain_text: string
 
 ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
