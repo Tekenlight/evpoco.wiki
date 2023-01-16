@@ -41,14 +41,46 @@ Return values:
 ```
 ### file_handle.read_binary(file_handle, buffer, size);
 ```
+Reads the specified size of data into the allocated buffer
+
+Paraters:
+    file_handle: userdata
+    buffer: userdata, memory buffer allocated via platform.alloc_buffer
+    size: integer
+Return:
+    bytes: integer, number of bytes  copied
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### file_handle.write_text(file_handle, text);
 ```
+Wrtes the string text passed to the file
+
+Paraters:
+    file_handle: userdata
+    text: string
+Return:
+    bytes: number of bytes transferred
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 ### file_handle.write_binary(file_handle, buffer, size);
 ```
+Wrtes the binary buffer passed to the file
+
+Paraters:
+    file_handle: userdata
+    buffer: userdata, data buffer previously allocated via platform.alloc_buffer
+    size: integer, number of bytes transferred
+Return:
+    bytes: number of bytes transferred
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
 
