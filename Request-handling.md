@@ -12,7 +12,7 @@ local request = platform.get_http_request();
 ```
 
 
-### request.get_chunked_trfencoding(request);
+### request.get\_chunked\_trfencoding(request);
 ```
 Gets if the header field "transfer-encoding" is set to "chunked"
 
@@ -25,7 +25,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.get_content_length(request);
+### request.get\_content\_length(request);
 ```
 Fetches the value of header field "Content-Length", in case of fixed length encoding of
 request body
@@ -39,7 +39,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.get_content_type(request);
+### request.get\_content\_type(request);
 ```
 Gets the value of the header field "Content-Type"
 
@@ -52,7 +52,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.get_cookies(request);
+### request.get\_cookies(request);
 ```
 Fetches a table of cookies set in the request message header
 
@@ -65,7 +65,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.get_expect_continue(request);
+### request.get\_expect\_continue(request);
 ```
 Checks if the header field "Expect" is set to "100-continue"
 
@@ -78,7 +78,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.get_hdr_field(request, name);
+### request.get\_hdr\_field(request, name);
 ```
 Generic function to get the value of a given header field
 
@@ -92,7 +92,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.get_hdr_fields(request);
+### request.get\_hdr\_fields(request);
 ```
 Generic function to get all header fields of a message
 
@@ -105,7 +105,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.get_host(request);
+### request.get\_host(request);
 ```
 Gets the value of the header field "Host"
 
@@ -118,7 +118,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.get_keep_alive(request);
+### request.get\_keep\_alive(request);
 ```
 Checks whether the value of the header field "Connection" is set to "keep-alive" or
 version is HTTP 1.1 and value of the field "Connection" is not set to "Close"
@@ -132,7 +132,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.get_message_body_str(request);
+### request.get\_message\_body\_str(request);
 ```
 Retrieves the request body as a lua string.
 
@@ -145,7 +145,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.get_method(request);
+### request.get\_method(request);
 ```
 Retrieves the request method
 
@@ -158,7 +158,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.get_part(request, part_name);
+### request.get\_part(request, part\_name);
 ```
 Retrieves information about a named part of a multipart HTTP request
 
@@ -177,7 +177,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.get_part_names(request);
+### request.get\_part\_names(request);
 ```
 Gets an array of names of parts in a multipart HTTP request
 
@@ -190,7 +190,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.get_query_parameters(request);
+### request.get\_query\_parameters(request);
 ```
 Gets set of query parameters of a given HTTP request
 
@@ -203,7 +203,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.get_trf_encoding(request);
+### request.get\_trf\_encoding(request);
 ```
 Retrieves the value of the header field "Transfer-Encoding"
 
@@ -216,7 +216,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.get_uri(request);
+### request.get\_uri(request);
 ```
 Get the URI mentioned in the request line of the HTTP request
 
@@ -229,7 +229,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.get_version(request);
+### request.get\_version(request);
 ```
 Retrieve the HTTP Version mentioned in the start line of the HTTP message
 
@@ -242,7 +242,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### [htmlform](https://github.com/Tekenlight/evpoco/wiki/HTML-Form-Handling) request.parse_req_form(request);
+### [htmlform](https://github.com/Tekenlight/evpoco/wiki/HTML-Form-Handling) request.parse\_req\_form(request);
 ```
 Parses the HTTP request body and generates a HTML form object.
 
@@ -257,7 +257,12 @@ ERROR:
 
 ### request.read(request);
 ```
-Reads the next incremental 4096 (max) bytes of the request body
+Reads the next incremental 4096 (max) bytes of the request body as a string
+If the requirement is to read the body as a binary buffer use request.read_buff
+
+NOTE: the buffer returned is ephemeral in nature, therefore, it should be used immediately
+after the all to request.read. There is no guarantee of the buffer retaining the value
+after calls to other API.
 
 Paraters:
     request: handle to HTTP request object
@@ -268,7 +273,26 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.set_chunked_trfencoding(request);
+### request.read\_buff(request);
+```
+Reads the next incremental 4096 (max) bytes of the request body as a binary data buffer
+If the available data is less than 4096 then as much data available is read.
+
+NOTE: the buffer returned is ephemeral in nature, therefore, it should be used immediately
+after the all to request.read_buff. There is no guarantee of the buffer retaining the value
+after calls to other API.
+
+Paraters:
+    request: handle to HTTP request object
+Return:
+    body: lightuserdata (pointer to the data buffer)
+	size: integer, number of bytes read, 
+
+ERROR:
+    Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
+```
+
+### request.set\_chunked\_trfencoding(request);
 ```
 Sets value of the header field "Transfer-Encoding" to "chunked"
 
@@ -281,7 +305,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.set_content_length(request, length);
+### request.set\_content\_length(request, length);
 ```
 Sets value of the header field "Content-Length" to the passed length
 
@@ -295,7 +319,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.set_content_type(request, content_type);
+### request.set\_content\_type(request, content\_type);
 ```
 Sets the value of the header field "Content-Type", to the passed type
 
@@ -309,7 +333,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.set_expect_continue(request);
+### request.set\_expect\_continue(request);
 ```
 Sets the value of header field "Expect" to "100-continue"
 
@@ -322,7 +346,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.set_hdr_field(request, hdr_fld_name, value);
+### request.set\_hdr\_field(request, hdr\_fld\_name, value);
 ```
 Generic function to set the value of a given header field
 
@@ -337,7 +361,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.set_host(request, host_name);
+### request.set\_host(request, host\_name);
 ```
 Sets the value of the header field "Host"
 
@@ -351,7 +375,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.set_keep_alive(request);
+### request.set\_keep\_alive(request);
 ```
 Sets the value of the header field "Connection" to "keep-alive"
 
@@ -364,7 +388,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.set_method(request, method_name);
+### request.set\_method(request, method\_name);
 ```
 Sets the method of the HTTP request to passed method_name
 
@@ -378,7 +402,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.set_trf_encoding(request, encoding_type);
+### request.set\_trf\_encoding(request, encoding\_type);
 ```
 Sets the value of the header field "Transfer-Encoding" to the passed input
 
@@ -392,7 +416,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.set_uri(request, uri);
+### request.set\_uri(request, uri);
 ```
 Sets the URI of request to the passed input
 
@@ -406,7 +430,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.set_version(request, version);
+### request.set\_version(request, version);
 ```
 Sets the HTTP version of the message to the value as passed in the version
 
@@ -420,13 +444,15 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### request.write(request, text_inp);
+### request.write(request, data, [size]);
 ```
-Writes the passed string data to the request stream
+Writes the passed data to the request stream
+if the size is specified the data is assumed to be an allocated buffer containing binary data
 
 Paraters:
     request: handle to HTTP request object
-    text_inp: string
+    data: string or userdata, depending on whether size is presnt or not
+    size: integer, optional (used while sending binary requests)
 Return:
     none
 
