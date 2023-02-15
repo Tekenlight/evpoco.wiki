@@ -47,6 +47,6 @@ The components offer different features to an application
 7. [Sqlite interface for connections and statments (evsqlite)](https://github.com/Tekenlight/evpoco/wiki/Sqlite-client)
 8. [Redis interface for connections and data fetch and store (evredis)](https://github.com/Tekenlight/evpoco/wiki/Redis-client)
 9. [SMTP Client](https://github.com/Tekenlight/evpoco/wiki/Mail-Message-functions)  
-   A module handle returned when the  interface [platform.mail_message_funcs](https://github.com/Tekenlight/evpoco/wiki/Platform#platformmail_message_funcs) is called  
+   A module handle returned when the  interface [platform.mail\_message\_funcs](https://github.com/Tekenlight/evpoco/wiki/Platform#platformmail_message_funcs) is called  
 
 

@@ -24,10 +24,10 @@ if (not flg) then
 end
 ```
 The library is maintained per instance of evlua/evluaserver and will not get reinitialized if already initialized once ([ffi](https://github.com/Tekenlight/luaffifb) is the foreign function interface to lua)
-The function pin_loaded_so ensures that the loaded dll remains in the process and will not get removed once the dlclose function is called, this is necessary to retain some of the static variables initialized in libevpoolrepos.so.
+The function pin\_loaded\_so ensures that the loaded dll remains in the process and will not get removed once the dlclose function is called, this is necessary to retain some of the static variables initialized in libevpoolrepos.so.
 
 ## Connection Establishment
-### pg_lib.new(host, port, dbname, user, password);
+### pg\_lib.new(host, port, dbname, user, password);
 ```
 Opens a new database connection to the server using the parameters
 local connection = pg_lib.new(host, port, dbname, user, password);
@@ -46,7 +46,7 @@ ERROR:
 ```
 
 ## Connection Operations
-### connection.prepare(connection, sql_stmt_source, sql_stmt);
+### connection.prepare(connection, sql\_stmt\_source, sql_\stmt);
 ```
 Prepares a sql statement to be executed in the database
 
@@ -61,7 +61,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### connection.reset_connection_error(connection);
+### connection.reset\_connection\_error(connection);
 ```
 Resets the connection state as not containing any errors in the session (during transaction)
 
@@ -87,7 +87,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### connection.quote(connection, sql_stmt);
+### connection.quote(connection, sql\_stmt);
 ```
 Escapes the certain characters like single-quote, back-slash etc... in order to make
 an SQL statement proper for execution.

@@ -58,7 +58,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### connection.debug_conn(connection);
+### connection.debug\_conn(connection);
 ```
 Prints the properties of a redis connection to standard output
 

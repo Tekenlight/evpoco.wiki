@@ -1,4 +1,4 @@
-### platform.alloc_buffer(size)
+### platform.alloc\_buffer(size)
 ```
 Allocates size bytes of memory. Throws exception in case of error
 It is ensured that a maximum of 1GB of data is allowed to be allocated
@@ -11,7 +11,7 @@ Return:
     buf: Pointer to allocated buffer
 ```
 
-### platform.async_run_lua_script(...);
+### platform.async\_run\_lua\_script(...);
 ```
 Runs a mentioned lua script asynchronously, with the inputs provided as string arguments
 to the function
@@ -27,14 +27,14 @@ Return:
 ```
 
 
-### platform.async_run_lua_script_singleton(...);
+### platform.async\_run\_lua\_script\_singleton(...);
 ```
 Similar to platform.async_run_lua_script, except that it is ensured that a single instance
 of the given script is running, i.e. if an already existing instance of the script is
 currently running, another instance will not be started.
 ```
 
-### platform.close_http_connection(http_session)
+### platform.close\_http\_connection(http\_session)
 ```
 Closes the session objects and the associated TCP connection
 
@@ -44,7 +44,7 @@ Return:
     None
 ```
 
-### platform.close_tcp_connection(tcp_conn)
+### platform.close\_tcp\_connection(tcp\_conn)
 ```
 Closes the given TCP connection
 
@@ -54,7 +54,7 @@ Return:
     None
 ```
 
-### platform.debug_ss_ptr(tcp_conn)
+### platform.debug\_ss\_ptr(tcp\_conn)
 ```
 Prints details pertaining to TCP connection to standard output
 Information printed are
@@ -68,7 +68,7 @@ Return:
     None
 ```
 
-### platform.ev_dbg_pthread_self(debug_str)
+### platform.ev\_dbg\_pthread\_self(debug\_str)
 ```
 Prints the thread id of the current thread, along with an optional string argument to
 standard output
@@ -79,7 +79,7 @@ Return:
     None
 ```
 
-### platform.ev_hibernate(time_in_sec)
+### platform.ev\_hibernate(time\_in\_sec)
 ```
 Suspends execution of a lua thread for  time_in_sec seconds
 While the lua thread is put in sleep, the underlying OS thread
@@ -92,7 +92,7 @@ Return:
 
 ```
 
-### platform.file_open()
+### platform.file\_open()
 ```
 Opens a file and returns the file handle to be used for read and write operations
 
@@ -113,7 +113,7 @@ Return values
          return parameter while fh will have null
 ```
 
-### platform.get_acc_sock_to_be_closed()
+### platform.get\_acc\_sock\_to\_be\_closed()
 ```
 Gets the state variable _cl_state in Accepted socket of the platform (evluaserver)
 
@@ -125,7 +125,7 @@ Return:
 
 ```
 
-### platform.get_accepted_stream_socket()
+### platform.get\_accepted\_stream\_socket()
 ```
 Sets the state variable _cl_state in Accepted socket of the platform (evluaserver)
 
@@ -137,7 +137,7 @@ Return:
 
 ```
 
-### platform.get_host_ip_address_and_port()
+### platform.get\_host\_ip\_address\_and\_port()
 ```
 Gets the IP address and the port number being listened to by the current evluaserver
 as configured in the properties file.
@@ -150,7 +150,7 @@ Return:
 
 ```
 
-### platform.get_http_request()
+### platform.get\_http\_request()
 ```
 Gets the associated request object with respect to the current request processing lua state
 
@@ -160,7 +160,7 @@ Return:
     request : Request object
 ```
 
-### platform.get_http_response()
+### platform.get\_http\_response()
 ```
 Gets the associated response object with respect to the current response processing lua state
 
@@ -170,7 +170,7 @@ Return:
     response : Response object
 ```
 
-### platform.get_lua_state()
+### platform.get\_lua\_state()
 ```
 Gets the pointer of lua_State * of the current coroutine for debugging purpose
 Parameters:
@@ -179,7 +179,7 @@ Return:
     lua_State : Pointer to lua_State of current coroutine
 ```
 
-### platform.get_sock_fd(ss)
+### platform.get\_sock\_fd(ss)
 ```
 Gets the file descriptor of the stream socket pointer
 Parameters:
@@ -188,7 +188,7 @@ Return:
     fd : integer file descriptor
 ```
 
-### platform.get_socket_upgrade_to()
+### platform.get\_socket\_upgrade\_to()
 ```
 Gets the upgraded state of the accepted socket of the lua coroutine.
 
@@ -198,7 +198,7 @@ Return:
     upg : integer, 0 - Not upgraded (still accepts HTTP 1.1 requests), 1 - Upgraded as WEBSOCKET
 ```
 
-### platform.get_ws_recvd_msg_handler()
+### platform.get\_ws\_recvd\_msg\_handler()
 ```
 Gets the lua file that has implemented an object with handle_message function associated with the WEBSOCKET
 The handle_message function if implemented will get called upon arrival of a new WEBSOCKET message
@@ -211,7 +211,7 @@ Return:
 
 ```
 
-### platform.mail_message_funcs()
+### platform.mail\_message\_funcs()
 ```
 Returns the SMTP client module, which can be used to construct and send emails.
 
@@ -221,7 +221,7 @@ Return:
     smtp_client : A lua module that contains the functions necessary to construct and send email.
 ```
 
-### platform.make_http_connection(server_address, port_num, [timeout])
+### platform.make\_http\_connection(server\_address, port\_num, [timeout])
 ```
 Establishes a TCP connection and constructs a HTTP client object around the TCP connection
 and returns the same
@@ -237,7 +237,7 @@ ERROR:
     Throws appropriate error using perror, which can be caught using pcall or xpcall mechanism
 ```
 
-### platform.make_tcp_connection(server_address, port_num, [timeout])
+### platform.make\_tcp\_connection(server\_address, port\_num, [timeout])
 ```
 Establishes a TCP connection and constructs and returns a handle to the connection 
 
@@ -251,7 +251,7 @@ ERROR:
     Throws appropriate error using perror, which can be caught using pcall or xpcall mechanism
 ```
 
-### platform.new_request()
+### platform.new\_request()
 ```
 Constructs a new HTTP request object and returns a handle to the same
 
@@ -261,7 +261,7 @@ Return:
     http_req: Handle to a HTTP request object
 ```
 
-### platform.properties_funcs()
+### platform.properties\_funcs()
 ```
 Loads a lua module containg a set of properties access functions
 
@@ -277,7 +277,7 @@ Return:
     properties_funcs.get_string_property(name): given the string property name, gets the string value
 ```
 
-### platform.receive_http_response(http_session, [timeout])
+### platform.receive\_http\_response(http\_session, [timeout])
 ```
 Receives response from a HTTP server after having sent a request on the same connection.
 
@@ -289,7 +289,7 @@ ERROR:
     Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.recv_data_from_socket(ss, buf, size, [timeout])
+### platform.recv\_data\_from\_socket(ss, buf, size, [timeout])
 ```
 Interface to receive data from an opened socket connection
 
@@ -305,7 +305,7 @@ ERROR:
     Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.resolve_host_address(domain_name, service_name)
+### platform.resolve\_host\_address(domain\_name, service\_name)
 ```
 Resolves the domain_name to actual list of IP addresses and corresponding port numbers using the DNS resolution protocol.
 
@@ -319,7 +319,7 @@ ERROR:
     Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.send_cms_on_socket(ss, cms)
+### platform.send\_cms\_on\_socket(ss, cms)
 ```
 Sends data in a chunked memory stream (an efio data structure) buffer completely on an open socket
 
@@ -331,7 +331,7 @@ ERROR:
     Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.send_data_on_acc_socket(ss, buf, size)
+### platform.send\_data\_on\_acc\_socket(ss, buf, size)
 ```
 Sends data to peer on an accepted socket instance
 
@@ -346,7 +346,7 @@ ERROR:
     Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.send_data_on_socket(ss, buf, size)
+### platform.send\_data\_on\_socket(ss, buf, size)
 ```
 Sends data to peer on a  previously opened socket
 
@@ -361,7 +361,7 @@ ERROR:
     Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.send_request_body(http_client, request)
+### platform.send\_request\_body(http\_client, request)
 ```
 Asynchronously sends request body of a HTTP request (created by new_request) over an established http session
 
@@ -373,7 +373,7 @@ ERROR:
     Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.send_request_header(http_client, request)
+### platform.send\_request\_header(http\_client, request)
 ```
 Asynchronously sends request header of a HTTP request (created by new_request) over an established http session
 
@@ -385,7 +385,7 @@ ERROR:
     Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.set_acc_sock_to_be_closed()
+### platform.set\_acc\_sock\_to\_be\_closed()
 ```
 Sets the _cl_state variable in the accepted socket associated with the lua thread to be true
 
@@ -398,7 +398,7 @@ ERROR:
     Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.set_socket_upgrade_to()
+### platform.set\_socket\_upgrade\_to()
 ```
 Used to set the upgraded status of accepted socket to WEBSOCKET
 
@@ -406,7 +406,7 @@ ERROR:
     Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.set_ws_recvd_msg_handler()
+### platform.set\_ws\_recvd\_msg\_handler()
 ```
 Sets the lua file that has implemented an object with handle_message function as the associated message
 handler with the WEBSOCKET
@@ -421,7 +421,7 @@ ERROR:
     Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.shutdown_websocket(ss, type)
+### platform.shutdown\_websocket(ss, type)
 ```
 Closes the given websocket
 
@@ -438,7 +438,7 @@ ERROR:
     Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.socket_active(ss)
+### platform.socket\_active(ss)
 ```
 Establishes if the socket handle is still active
 
@@ -451,7 +451,7 @@ ERROR:
     Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.stop_taking_requests()
+### platform.stop\_taking\_requests()
 ```
 Upon invoking this function the server starts taking further requests from any client
 
@@ -464,7 +464,7 @@ ERROR:
     Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.stop_tracking_conn_sock(ss)
+### platform.stop\_tracking\_conn\_sock(ss)
 ```
 The evluaserver and evlua platforms ensure that any new connections made during the processing
 of a request are kept track of and are closed at the end of request processing.
@@ -481,7 +481,7 @@ ERROR:
     Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.track_ss_as_websocket(ss, [msg_handler])
+### platform.track\_ss\_as\_websocket(ss, [msg\_handler])
 ```
 Upgrades a connected stream socket to WEBSCOKET and adds it to the list of sockets tracked by the server
 for incoming messages
@@ -496,7 +496,7 @@ ERROR:
     Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
-### platform.websocket_active(ss)
+### platform.websocket\_active(ss)
 ```
 Checks if the underlying socket fd of the websocket is active or not
 

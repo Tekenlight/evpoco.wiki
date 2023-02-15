@@ -21,7 +21,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### form.begin_iteration(form)
+### form.begin\_iteration(form)
 ```
 Begins iterating through the list of form fiels
 
@@ -35,7 +35,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### form.next_iteration(form)
+### form.next\_iteration(form)
 ```
 Gets the next form field
 
@@ -49,7 +49,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### form.get_form_field(form, field_name)
+### form.get\_form\_field(form, field\_name)
 ```
 Retrieves the value of a form field
 
