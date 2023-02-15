@@ -5,7 +5,7 @@ Constructor
 local mail_message_funcs = platform.mail_message_funcs()
 ```
 
-### mail_message_funcs.new()
+### mail\_message\_funcs.new()
 ```
 Message object constructor
 
@@ -18,7 +18,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### mail_message_funcs.get_sender(email_msg)
+### mail\_message\_funcs.get\_sender(email\_msg)
 ```
 Gets the sender
 
@@ -31,7 +31,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### mail_message_funcs.set_sender(email_msg, sender_email_id)
+### mail\_message\_funcs.set\_sender(email\_msg, sender\_email\_id)
 ```
 Sets the sender email_id
 
@@ -45,7 +45,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### mail_message_funcs.add_recipient(email_msg, recipient_email_id, recipient_type)
+### mail\_message\_funcs.add\_recipient(email\_msg, recipient\_email\_id, recipient\_type)
 ```
 Adds the passed email id to the list of recipients
 
@@ -60,7 +60,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### mail_message_funcs.get_recipients(email_msg))
+### mail\_message\_funcs.get\_recipients(email\_msg))
 ```
 Fetches the list of recipients
 
@@ -73,7 +73,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### mail_message_funcs.set_subject(email_msg, subject_line)
+### mail\_message\_funcs.set\_subject(email\_msg, subject\_line)
 ```
 Sets the subject line
 
@@ -87,7 +87,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### mail_message_funcs.add_content(email_msg, email_content)
+### mail\_message\_funcs.add\_content(email\_msg, email\_content)
 ```
 Adds the email content
 
@@ -101,7 +101,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### mail_message_funcs.add_attachment(emai_msg, attachment_data, size, attachment_name, content_type)
+### mail\_message\_funcs.add\_attachment(email\_msg, attachment\_data, size, attachment\_name, content\_type)
 ```
 Adds an attachment to the list of attachments to be sent
 
@@ -118,7 +118,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### mail_message_funcs.serialize_message(email_msg)
+### mail\_message\_funcs.serialize\_message(email\_msg)
 ```
 Converts the email_msg to a chunked memory string
 
