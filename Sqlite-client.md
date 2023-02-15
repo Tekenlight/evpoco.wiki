@@ -26,10 +26,10 @@ end
 ```
 
 The library is maintained per instance of evlua/evluaserver and will not get reinitialized if already initialized once ([ffi](https://github.com/Tekenlight/luaffifb) is the foreign function interface to lua)
-The function pin_loaded_so ensures that the loaded dll remains in the process and will not get removed once the dlclose function is called, this is necessary to retain some of the static variables initialized in libevpoolrepos.so.
+The function pin\_loaded\_so ensures that the loaded dll remains in the process and will not get removed once the dlclose function is called, this is necessary to retain some of the static variables initialized in libevpoolrepos.so.
 
 ## Connection Establishment
-### db.New(db_file_name, flags);
+### db.New(db\_file\_name, flags);
 ```
 Opens a new database connection to the server using the parameters
 local connection = db.New(db_file_name, flags);
@@ -45,7 +45,7 @@ ERROR:
 ```
 
 ## Connection Operations
-### connection.prepare(connection, sql_stmt);
+### connection.prepare(connection, sql\_stmt);
 ```
 Prepares a sql statement to be executed in the database
 
@@ -72,7 +72,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### connection.quote(connection, sql_stmt);
+### connection.quote(connection, sql\_stmt);
 ```
 Escapes the certain characters like single-quote, back-slash etc... in order to make
 an SQL statement proper for execution.
@@ -113,7 +113,7 @@ ERROR:
     Exceptions are thrown upon error, which can be caught via mechanism of pcall/xpcall
 ```
 
-### connection.last_id(connection);
+### connection.last\_id(connection);
 ```
 Retrieves the last inserted rowid
 
