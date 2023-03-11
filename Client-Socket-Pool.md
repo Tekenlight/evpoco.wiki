@@ -11,7 +11,7 @@ local client_socket_pool = require('libevclient');
 ```
 Adds connection to the pool
 
-Paraters:
+Parameters:
     type: string (e.g. SMTP, HTTP etc.)
     host: string
     name: string (e.g. 'AAA', 'ROC', ...)
@@ -28,7 +28,7 @@ ERROR:
 ```
 Gets a connection from the pool given the key inputs
 
-Paraters:
+Parameters:
     type: string (e.g. SMTP, HTTP etc.)
     host: string
     name: string (e.g. 'AAA', 'ROC', ...)

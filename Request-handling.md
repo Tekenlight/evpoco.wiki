@@ -16,7 +16,7 @@ local request = platform.get_http_request();
 ```
 Gets if the header field "transfer-encoding" is set to "chunked"
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
 Return:
     flg: boolean, true in case of chunked transfer encoding, false otherwise
@@ -30,7 +30,7 @@ ERROR:
 Fetches the value of header field "Content-Length", in case of fixed length encoding of
 request body
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
 Return:
     length: Integer, length of the request body
@@ -43,7 +43,7 @@ ERROR:
 ```
 Gets the value of the header field "Content-Type"
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
 Return:
     type: string, value of content type, e.g. application/json, multipart/form-data, application/x-www-form-urlencoded ...
@@ -56,7 +56,7 @@ ERROR:
 ```
 Fetches a table of cookies set in the request message header
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
 Return:
     cookies: table, collection { (n,v) } of cookies
@@ -69,7 +69,7 @@ ERROR:
 ```
 Checks if the header field "Expect" is set to "100-continue"
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
 Return:
     flg: boolean, true if value is "100-continue", else false
@@ -82,7 +82,7 @@ ERROR:
 ```
 Generic function to get the value of a given header field
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
     name: string, the name of the header field
 Return:
@@ -96,7 +96,7 @@ ERROR:
 ```
 Generic function to get all header fields of a message
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
 Return:
     hdr_flds: table, a collection { (n,v) } of all header fields
@@ -109,7 +109,7 @@ ERROR:
 ```
 Gets the value of the header field "Host"
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
 Return:
     host: string, value of the field "Host"
@@ -123,7 +123,7 @@ ERROR:
 Checks whether the value of the header field "Connection" is set to "keep-alive" or
 version is HTTP 1.1 and value of the field "Connection" is not set to "Close"
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
 Return:
     flg: boolean, true if keep-alive is set, false otherwise
@@ -136,7 +136,7 @@ ERROR:
 ```
 Retrieves the request body as a lua string.
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
 Return:
     body_str: string, request body
@@ -149,7 +149,7 @@ ERROR:
 ```
 Retrieves the request method
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
 Return:
     method: string
@@ -162,7 +162,7 @@ ERROR:
 ```
 Retrieves information about a named part of a multipart HTTP request
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
     part_name: string
 Return:
@@ -181,7 +181,7 @@ ERROR:
 ```
 Gets an array of names of parts in a multipart HTTP request
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
 Return:
     [name] : Array (lua table) of part names
@@ -194,7 +194,7 @@ ERROR:
 ```
 Gets set of query parameters of a given HTTP request
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
 Return:
     query_params: table, a collection { (n,v) } of all query params
@@ -207,7 +207,7 @@ ERROR:
 ```
 Retrieves the value of the header field "Transfer-Encoding"
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
 Return:
     encoding: string, "chunked" or "identity"
@@ -220,7 +220,7 @@ ERROR:
 ```
 Get the URI mentioned in the request line of the HTTP request
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
 Return:
     uri: string
@@ -233,7 +233,7 @@ ERROR:
 ```
 Retrieve the HTTP Version mentioned in the start line of the HTTP message
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
 Return:
     version: string
@@ -246,7 +246,7 @@ ERROR:
 ```
 Parses the HTTP request body and generates a HTML form object.
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
 Return:
     htmlform: handle to HTTP form object
@@ -264,7 +264,7 @@ NOTE: the buffer returned is ephemeral in nature, therefore, it should be used i
 after the all to request.read. There is no guarantee of the buffer retaining the value
 after calls to other API.
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
 Return:
     body: string 
@@ -282,7 +282,7 @@ NOTE: the buffer returned is ephemeral in nature, therefore, it should be used i
 after the all to request.read_buff. There is no guarantee of the buffer retaining the value
 after calls to other API.
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
 Return:
     body: lightuserdata (pointer to the data buffer)
@@ -296,7 +296,7 @@ ERROR:
 ```
 Sets value of the header field "Transfer-Encoding" to "chunked"
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
 Return:
     none
@@ -309,7 +309,7 @@ ERROR:
 ```
 Sets value of the header field "Content-Length" to the passed length
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
     length: integer
 Return:
@@ -323,7 +323,7 @@ ERROR:
 ```
 Sets the value of the header field "Content-Type", to the passed type
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
     content_type: string
 Return:
@@ -337,7 +337,7 @@ ERROR:
 ```
 Sets the value of header field "Expect" to "100-continue"
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
 Return:
     none
@@ -350,7 +350,7 @@ ERROR:
 ```
 Generic function to set the value of a given header field
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
     hdr_fld_name: string
     value: string
@@ -365,7 +365,7 @@ ERROR:
 ```
 Sets the value of the header field "Host"
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
     host_name: string
 Return:
@@ -379,7 +379,7 @@ ERROR:
 ```
 Sets the value of the header field "Connection" to "keep-alive"
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
 Return:
     none
@@ -392,7 +392,7 @@ ERROR:
 ```
 Sets the method of the HTTP request to passed method_name
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
     method_name: string
 Return:
@@ -406,7 +406,7 @@ ERROR:
 ```
 Sets the value of the header field "Transfer-Encoding" to the passed input
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
     encoding_type: string
 Return:
@@ -420,7 +420,7 @@ ERROR:
 ```
 Sets the URI of request to the passed input
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
     uri: string
 Return:
@@ -434,7 +434,7 @@ ERROR:
 ```
 Sets the HTTP version of the message to the value as passed in the version
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
     version: string
 Return:
@@ -449,7 +449,7 @@ ERROR:
 Writes the passed data to the request stream
 if the size is specified the data is assumed to be an allocated buffer containing binary data
 
-Paraters:
+Parameters:
     request: handle to HTTP request object
     data: string or userdata, depending on whether size is presnt or not
     size: integer, optional (used while sending binary requests)

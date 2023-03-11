@@ -31,7 +31,7 @@ The function pin_loaded_so ensures that the loaded dll remains in the process an
 Opens a new redis connection to the server using the parameters
 local connection = evredis.new(host, port, dbname, user, password);
 
-Paraters:
+Parameters:
     host: string
     port: string
     dbname: string
@@ -49,7 +49,7 @@ ERROR:
 ```
 Checks if the connection is live
 
-Paraters:
+Parameters:
     connection: userdata
 Return:
     flg: boolean, true if live
@@ -62,7 +62,7 @@ ERROR:
 ```
 Prints the properties of a redis connection to standard output
 
-Paraters:
+Parameters:
     connection: userdata
 Return:
     none
@@ -75,7 +75,7 @@ ERROR:
 ```
 Closes the database connection
 
-Paraters:
+Parameters:
     connection: userdata
 Return:
     none
@@ -91,7 +91,7 @@ Single interface to send query and retrieve response fromn REDIS server.
 The caller can construct different queries as supported by REDIS and interact
 with the server.
 
-Paraters:
+Parameters:
     connection: userdata
     query: string, REDIS query
 Return:

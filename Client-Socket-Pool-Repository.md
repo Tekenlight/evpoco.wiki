@@ -33,7 +33,7 @@ local connection_pool = repos_lib.new(poolname);
 ```
 Adds a given connection handle (ss_ptr) to the connection pool of name "name".
 
-Paraters:
+Parameters:
     connection_pool: handle to connection pool repository
     name: Name of the connection pool
     ss_ptr : streamsocket
@@ -48,7 +48,7 @@ ERROR:
 ```
 Removes the connection from the pool and returns the handle, nil if there is no entry
 
-Paraters:
+Parameters:
     connection_pool: handle to connection pool repository
     name: Name of the connection pool
 Return:
@@ -62,7 +62,7 @@ ERROR:
 ```
 Fetches a connection from the pool if the pool is marked sharable
 
-Paraters:
+Parameters:
     connection_pool: handle to connection pool repository
     name: Name of the connection pool
 Return:

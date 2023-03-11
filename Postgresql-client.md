@@ -32,7 +32,7 @@ The function pin\_loaded\_so ensures that the loaded dll remains in the process 
 Opens a new database connection to the server using the parameters
 local connection = pg_lib.new(host, port, dbname, user, password);
 
-Paraters:
+Parameters:
     host: string
     port: string
     dbname: string
@@ -50,7 +50,7 @@ ERROR:
 ```
 Prepares a sql statement to be executed in the database
 
-Paraters:
+Parameters:
     connection: userdata
 	sql_stmt_srouce: string, used as key to cache prepared statements
 	sql_stmt: string, SQL text
@@ -65,7 +65,7 @@ ERROR:
 ```
 Resets the connection state as not containing any errors in the session (during transaction)
 
-Paraters:
+Parameters:
     connection: userdata
 Return:
     none
@@ -78,7 +78,7 @@ ERROR:
 ```
 Checks if the connection is live
 
-Paraters:
+Parameters:
     connection: userdata
 Return:
     flg: boolean, true if live
@@ -92,7 +92,7 @@ ERROR:
 Escapes the certain characters like single-quote, back-slash etc... in order to make
 an SQL statement proper for execution.
 
-Paraters:
+Parameters:
     connection: userdata
     sql_stmt: string
 Return:
@@ -106,7 +106,7 @@ ERROR:
 ```
 Closes the database connection
 
-Paraters:
+Parameters:
     connection: userdata
 Return:
     none
@@ -121,7 +121,7 @@ ERROR:
 Executes a prepared statement
 In case of error, the connection state is marked as having error
 
-Paraters:
+Parameters:
     statement, userdata, handle to statement object
 Return:
     status: boolean, true - successful, false - otherwise
@@ -135,7 +135,7 @@ ERROR:
 ```
 Returns the number of rows retrieved after the execution of a select operation.
 
-Paraters:
+Parameters:
     statement, userdata, handle to statement object
 Return:
     count: integer
@@ -153,7 +153,7 @@ for row in sth:rows() do
     print(row[2])
 end
 
-Paraters:
+Parameters:
     statement, userdata, handle to statement object
 Return:
     row: table, result row columns numerically indexed in the table
@@ -168,7 +168,7 @@ ERROR:
 Returns the number of rows affected by an insert, update or delete operation.  
 Does not return the number of rows retrieved by a select.
 
-Paraters:
+Parameters:
     statement, userdata, handle to statement object
 Return:
     row: table, result row columns numerically indexed in the table
@@ -181,7 +181,7 @@ ERROR:
 ```
 Returns an ordered table of column names from the result set.
 
-Paraters:
+Parameters:
     statement, userdata, handle to statement object
 Return:
     column_names: table
@@ -195,7 +195,7 @@ ERROR:
 Returns the next single row (as a numerically indexed table) in the result set of
 a select operation.
 
-Paraters:
+Parameters:
     statement, userdata, handle to statement object
 Return:
     row: table (numerically indexed), nil in case there are no more rows
@@ -209,7 +209,7 @@ ERROR:
 Closes the statement handle.  Once a statement has been closed any further operations
 on that object will produce an error.
 
-Paraters:
+Parameters:
     statement, userdata, handle to statement object
 Return:
     none

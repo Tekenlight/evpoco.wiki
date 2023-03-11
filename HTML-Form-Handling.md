@@ -12,7 +12,7 @@ local form = request:parse_req_form();
 ```
 Examines if the given HTML form is empty
 
-Paraters:
+Parameters:
     form: userdata, HTML form handle
 Return:
     flg: boolean, true if empty, false otherwise
@@ -25,7 +25,7 @@ ERROR:
 ```
 Begins iterating through the list of form fiels
 
-Paraters:
+Parameters:
     form: userdata, HTML form handle
 Return:
     name: string, field name, nil if there are no fields
@@ -39,7 +39,7 @@ ERROR:
 ```
 Gets the next form field
 
-Paraters:
+Parameters:
     form: userdata, HTML form handle
 Return:
     name: string, field name, nil if there are no more fields
@@ -53,7 +53,7 @@ ERROR:
 ```
 Retrieves the value of a form field
 
-Paraters:
+Parameters:
     form: userdata, HTML form handle
     field_name: string, form field name
 Return:

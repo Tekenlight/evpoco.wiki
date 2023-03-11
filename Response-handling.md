@@ -14,7 +14,7 @@ local response = platform.receive_http_response(http_conn, recv_timeout);
 ```
 Gets if the header field "transfer-encoding" is set to "chunked"
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
 Return:
     flg: boolean, true in case of chunked transfer encoding, false otherwise
@@ -30,7 +30,7 @@ Fetches the value of header field "Content-Length", in case of fixed length enco
 response body
 
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
 Return:
     length: Integer, length of the response body
@@ -43,7 +43,7 @@ ERROR:
 ```
 Gets the value of the header field "Content-Type"
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
 Return:
     type: string, value of content type,
@@ -57,7 +57,7 @@ ERROR:
 ```
 Fetches a table of cookies set in the response message header
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
 Return:
     cookies: table, collection
@@ -72,7 +72,7 @@ ERROR:
 ```
 Generic function to get the value of a given header field
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
     name: string, the name of the header field
 Return:
@@ -86,7 +86,7 @@ ERROR:
 ```
 Generic function to get all header fields of a message
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
 Return:
     hdr_flds: table, a collection { (n,v) } of all header fields
@@ -100,7 +100,7 @@ ERROR:
 Checks whether the value of the header field "Connection" is set to "keep-alive" or
 version is HTTP 1.1 and value of the field "Connection" is not set to "Close"
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
 Return:
     flg: boolean, true if keep-alive is set, false otherwise
@@ -113,7 +113,7 @@ ERROR:
 ```
 Retrieves the response body as a lua string.
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
 Return:
     body_str: string, response body
@@ -126,7 +126,7 @@ ERROR:
 ```
 Fetches the value of response-status set in the input object
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
 Return:
     status: integer
@@ -139,7 +139,7 @@ ERROR:
 ```
 Retrieves the value of the header field "Transfer-Encoding"
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
 Return:
     encoding: string, "chunked" or "identity"
@@ -152,7 +152,7 @@ ERROR:
 ```
 Retrieve the HTTP Version mentioned in the start line of the HTTP message
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
 Return:
     version: string
@@ -170,7 +170,7 @@ NOTE: the buffer returned is ephemeral in nature, therefore, it should be used i
 after the all to request.read. There is no guarantee of the buffer retaining the value
 after calls to other API.
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
 Return:
     body: string 
@@ -188,7 +188,7 @@ NOTE: the buffer returned is ephemeral in nature, therefore, it should be used i
 after the all to request.read_buff. There is no guarantee of the buffer retaining the value
 after calls to other API.
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
 Return:
     body: lightuserdata (pointer to the data buffer), nil is returned in case of no data
@@ -205,7 +205,7 @@ Essentially server response is expected to be sent in 2 steps
 Step 1: status line and header as part of response:send(), and
 Step 2: Response body as part of response:write()
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
 Return:
     none
@@ -218,7 +218,7 @@ ERROR:
 ```
 Sets value of the header field "Transfer-Encoding" to "chunked"
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
 Return:
     none
@@ -231,7 +231,7 @@ ERROR:
 ```
 Sets value of the header field "Content-Length" to the passed length
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
     length: integer
 Return:
@@ -245,7 +245,7 @@ ERROR:
 ```
 Sets the value of the header field "Content-Type", to the passed type
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
     content_type: string
 Return:
@@ -259,7 +259,7 @@ ERROR:
 ```
 Sets the date and time of the server response
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
     date_string: string representation of date
 Return:
@@ -273,7 +273,7 @@ ERROR:
 ```
 Generic function to set the value of a given header field
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
 Return:
     hdr_fld_name: string
@@ -287,7 +287,7 @@ ERROR:
 ```
 Sets the value of the header field "Connection" to "keep-alive"
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
 Return:
     none
@@ -300,7 +300,7 @@ ERROR:
 ```
 Sets the "status" of the response to the passed value
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
     value: integer, (one of valid HTTP response status values, 100s, 200s, 300s, 400s and 500s
 Return:
@@ -314,7 +314,7 @@ ERROR:
 ```
 Sets the value of the header field "Transfer-Encoding" to the passed input
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
 Return:
     none
@@ -328,7 +328,7 @@ ERROR:
 ```
 Sets the HTTP version of the message to the value as passed in the version
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
 Return:
     none
@@ -343,7 +343,7 @@ ERROR:
 Writes the passed data to the request stream
 if the size is specified the data is assumed to be an allocated buffer containing binary data
 
-Paraters:
+Parameters:
     response: handle to HTTP response object
     string_data: string or userdata, depending on whether size is presnt or not
     size: integer, optional (used while sending binary responses)

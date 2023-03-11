@@ -9,7 +9,7 @@ local mail_message_funcs = platform.mail_message_funcs()
 ```
 Message object constructor
 
-Paraters:
+Parameters:
     none
 Return:
     email_msg: Handle to an object which manages the content of an email message
@@ -22,7 +22,7 @@ ERROR:
 ```
 Gets the sender
 
-Paraters:
+Parameters:
     email_msg: Handle to an object which manages the content of an email message
 Return:
     sender: string
@@ -35,7 +35,7 @@ ERROR:
 ```
 Sets the sender email_id
 
-Paraters:
+Parameters:
     email_msg: Handle to an object which manages the content of an email message
     sender_email_id: string, email_id of the sender
 Return:
@@ -49,7 +49,7 @@ ERROR:
 ```
 Adds the passed email id to the list of recipients
 
-Paraters:
+Parameters:
     email_msg: Handle to an object which manages the content of an email message
     recipient_email_id: string
     recipient_type: TO - 0, CC - 1, BCC - 2
@@ -64,7 +64,7 @@ ERROR:
 ```
 Fetches the list of recipients
 
-Paraters:
+Parameters:
     email_msg: Handle to an object which manages the content of an email message
 Return:
     recipients: A lua table of the form { address, real_name, recipient_type }
@@ -77,7 +77,7 @@ ERROR:
 ```
 Sets the subject line
 
-Paraters:
+Parameters:
     email_msg: Handle to an object which manages the content of an email message
     subject_line: string
 Return:
@@ -91,7 +91,7 @@ ERROR:
 ```
 Adds the email content
 
-Paraters:
+Parameters:
     email_msg: Handle to an object which manages the content of an email message
     email_content: string
 Return:
@@ -105,7 +105,7 @@ ERROR:
 ```
 Adds an attachment to the list of attachments to be sent
 
-Paraters:
+Parameters:
     email_msg: Handle to an object which manages the content of an email message
     attachment_data: userdata
     size: integer
@@ -122,7 +122,7 @@ ERROR:
 ```
 Converts the email_msg to a chunked memory string
 
-Paraters:
+Parameters:
     email_msg: Handle to an object which manages the content of an email message
 Return:
     seraialized_mail_msg: chunked_memory_stream

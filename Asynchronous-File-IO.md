@@ -43,7 +43,7 @@ Return values:
 ```
 Reads the specified size of data into the allocated buffer
 
-Paraters:
+Parameters:
     file_handle: userdata
     buffer: userdata, memory buffer allocated via platform.alloc_buffer
     size: integer
@@ -58,7 +58,7 @@ ERROR:
 ```
 Wrtes the string text passed to the file
 
-Paraters:
+Parameters:
     file_handle: userdata
     text: string
 Return:
@@ -72,7 +72,7 @@ ERROR:
 ```
 Wrtes the binary buffer passed to the file
 
-Paraters:
+Parameters:
     file_handle: userdata
     buffer: userdata, data buffer previously allocated via platform.alloc_buffer
     size: integer, number of bytes transferred

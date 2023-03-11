@@ -14,7 +14,7 @@ local netssl = require('libevlnetssl');
 ```
 Upgrades the socket handle passed as input to TLS protocol
 
-Paraters:
+Parameters:
     ss: streamsocket
 Return:
     none

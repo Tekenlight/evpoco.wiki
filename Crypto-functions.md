@@ -12,7 +12,7 @@ local evl_crypto = (package.loadlib('libevlcrypto.so','luaopen_libevlcrypto'))()
 ```
 Generates SHA1 digest for the given text data and optional salt
 
-Paraters:
+Parameters:
     text: string
     salt: string, optional
 Return:
@@ -26,7 +26,7 @@ ERROR:
 ```
 Generates SHA256 digest for the given text data and optional salt
 
-Paraters:
+Parameters:
     text: string
     salt: string, optional
 Return:
@@ -40,7 +40,7 @@ ERROR:
 ```
 Generates SHA384 digest for the given text data and optional salt
 
-Paraters:
+Parameters:
     text: string
     salt: string, optional
 Return:
@@ -54,7 +54,7 @@ ERROR:
 ```
 Generates SHA512 digest for the given text data and optional salt
 
-Paraters:
+Parameters:
     text: string
     salt: string, optional
 Return:
@@ -69,7 +69,7 @@ ERROR:
 Generates cryptofraphic digest for the given text based, the digest name can be passed as a preference
 further passed ke is used in the process of digest generation.
 
-Paraters:
+Parameters:
     digest_name: string, valid cryptographic digest name, like SHA256, SHA512
     text: strin
     key: Key used in generation
@@ -88,7 +88,7 @@ ERROR:
 Generates a symmetric key for encryption/decryption based on input key_name
 (e.g. AES256, AES128, 3DES, DES etc...);
 
-Paraters:
+Parameters:
     key_name: string
 Return:
     symmetric_cipher_key: handle to key
@@ -101,7 +101,7 @@ ERROR:
 ```
 Generates a symmetric key for encryption/decryption based on input key_size
 
-Paraters:
+Parameters:
     key_size: number, 128, 256 etc...
 Return:
     none
@@ -117,7 +117,7 @@ ERROR:
 ```
 Returns a (public, private) kep-pair given the key length.
 
-Paraters:
+Parameters:
     key_length: integer, one of 512, 1024, 2048 or 4096
 Return:
     rsa_key: handle to rsa_key object
@@ -130,7 +130,7 @@ ERROR:
 ```
 Given the rsa_key object, returns the public key in string (base64) format
 
-Paraters:
+Parameters:
     rsa_key: handle to RSA key
 Return:
     public_key: string
@@ -143,7 +143,7 @@ ERROR:
 ```
 Given the rsa_key object, returns the private key in string (base64) format
 
-Paraters:
+Parameters:
     rsa_key: handle to RSA key
 Return:
     private_key: string
@@ -156,7 +156,7 @@ ERROR:
 Given a public key in string format (typically read from a file),
 returns the rsa_key object
 
-Paraters:
+Parameters:
     public_key: string
 Return:
     rsa_key: handle to rsa_key object
@@ -170,7 +170,7 @@ ERROR:
 Given a private key in string format (typically read from a file),
 returns the rsa_key object
 
-Paraters:
+Parameters:
     private_key: string
 Return:
     rsa_key: handle to rsa_key object
@@ -185,7 +185,7 @@ ERROR:
 ```
 Encrypts a symmetric key with using the public key in the rsa_key object
 
-Paraters:
+Parameters:
     symm_key: symmetric key handle
     rsa_key: RSA key handle
 Return:
@@ -201,7 +201,7 @@ ERROR:
 ```
 Decrypts the encrypted symmetric key, using the private key in the rsa_key
 
-Paraters:
+Parameters:
     cipher_text: userdata, Encrypted symmetric key
     rsa_key: userdata, handle to rsa_key object
 Return:
@@ -215,7 +215,7 @@ ERROR:
 ```
 Decrypts the encrypted symmetric key, using the private key in the rsa_key
 
-Paraters:
+Parameters:
     cipher_text: userdata, Encrypted symmetric key
     lenght: integer, length of the ciphertext buffer
     rsa_key: userdata, handle to rsa_key object
@@ -230,7 +230,7 @@ ERROR:
 ```
 Decrypts the encrypted symmetric key, using the private key in the rsa_key
 
-Paraters:
+Parameters:
     b64_cipher_text: string, Encrypted symmetric key in base64 format
     rsa_key: userdata, handle to rsa_key object
 Return:
@@ -245,7 +245,7 @@ ERROR:
 ```
 Encrypts the given plain text, using the key
 
-Paraters:
+Parameters:
     plain_text: string
     key: cipher_key handle
 Return:
@@ -262,7 +262,7 @@ ERROR:
 ```
 Decrypts the ciphertext using the key and returns plaintext
 
-Paraters:
+Parameters:
     cipher_text: userdata
     key: symm_key
 Return:
@@ -276,7 +276,7 @@ ERROR:
 ```
 Decrypts the ciphertext, in the form of a memory buffer along with length using the key and returns plaintext
 
-Paraters:
+Parameters:
     cipher_text: userdata
     bufferlen: integer, size of userdata
     key: symm_key
@@ -291,7 +291,7 @@ ERROR:
 ```
 Decrypts the input ciphertext n base64 format, using the key and returns plaintext
 
-Paraters:
+Parameters:
     b64_cipher_text: string
     key: symm_key
 Return:
