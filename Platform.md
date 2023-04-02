@@ -526,7 +526,7 @@ ERROR:
 
 ### platform.uncompress\_text\_data(input\_data, length)
 ```
-Compresses the input data using zlib compression
+Deompresses the input data using zlib inflate and returns text (string)
 
 Parameters:
     input_data   : userdata, the input data to be uncompressed
@@ -540,7 +540,7 @@ ERROR:
 
 ### platform.uncompress\_binary\_data(input\_data, length)
 ```
-Decompresses the input data using zlib inflate
+Decompresses the input data using zlib inflate and returns binary (userdata)
 
 Parameters:
     input_data   : userdata, the input data to be uncompressed
