@@ -509,3 +509,47 @@ ERROR:
     Any error is thrown using perror, can be caught using pcall / xpcall
 ```
 
+### platform.compress\_data(input\_data[, length])
+```
+Compresses the input data using zlib compression
+
+Parameters:
+    input_data   : string/userdata, the input data to be compressed
+    length       : number, required in case input_data is userdata
+Return:
+    out_data     : userdata, compressed output
+    length       : number, length of the compressed output
+
+ERROR:
+    Any error is thrown using perror, can be caught using pcall / xpcall
+```
+
+### platform.uncompress\_text\_data(input\_data, length)
+```
+Compresses the input data using zlib compression
+
+Parameters:
+    input_data   : userdata, the input data to be uncompressed
+    length       : number
+Return:
+    out_data     : string, uncompressed output
+
+ERROR:
+    Any error is thrown using perror, can be caught using pcall / xpcall
+```
+
+### platform.uncompress\_binary\_data(input\_data, length)
+```
+Decompresses the input data using zlib inflate
+
+Parameters:
+    input_data   : userdata, the input data to be uncompressed
+    length       : number
+Return:
+    out_data     : userdata, uncompressed output
+    length       : number
+
+ERROR:
+    Any error is thrown using perror, can be caught using pcall / xpcall
+```
+
