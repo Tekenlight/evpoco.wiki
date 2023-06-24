@@ -237,6 +237,20 @@ ERROR:
     Throws appropriate error using perror, which can be caught using pcall or xpcall mechanism
 ```
 
+### platform.make\_http\_connection\_secure(http\_connection, ss)
+```
+Makes the established HTTP session secure
+This function must be called after calling netSSL.conect_TLS on ss returned by make_http_connection
+
+Parameters:
+    http_connection: http\_connection, handle to http session
+    ss: Stream socket
+Return:
+    None
+ERROR:
+    Throws appropriate error using perror, which can be caught using pcall or xpcall mechanism
+```
+
 ### platform.make\_tcp\_connection(server\_address, port\_num, [timeout])
 ```
 Establishes a TCP connection and constructs and returns a handle to the connection 
