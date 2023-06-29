@@ -243,7 +243,7 @@ Makes the established HTTP session secure
 This function must be called after calling netSSL.conect_TLS on ss returned by make_http_connection
 
 Parameters:
-    http_connection: http\_connection, handle to http session
+    http_connection: http_connection, handle to http session
     ss: Stream socket
 Return:
     None
